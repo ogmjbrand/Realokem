@@ -89,6 +89,28 @@ Charts are hand-built SVG (`components/ui/charts.tsx`) rather than a charting
 dependency: smaller bundle, marks consistent with the rest of the system, and
 exact responsive behaviour. Each carries a text alternative.
 
+## Media
+
+`public/media/` holds the hero background video and one section still.
+
+The hero video is decorative: `BackgroundVideo` renders the poster first,
+fetches the file at low priority, pauses it when the hero scrolls out of
+view, and skips playback entirely for `prefers-reduced-motion` or
+`navigator.connection.saveData` — those visitors keep the poster, which is a
+graded frame of the same footage.
+
+The source clip was 720x1280 H.264 with an audio track. It ships as 540x960,
+audio stripped, colour-graded toward the brand palette, and mirrored into a
+palindrome so the 6s push-in loops back out without a cut: 754 KB for 12s.
+VP9/WebM was tried and came out larger at equal quality, so the mp4 is the
+only source.
+
+Two scrims sit over the video. They are not decoration — the footage has
+bright highlights and hero text must clear its contrast target over every
+frame. Measured worst case across the loop is 14.7:1 against the 4.5:1
+requirement, at both 390px and 1440px. If the video or the scrim opacities
+change, re-measure rather than eyeballing it.
+
 ## Responsive behaviour
 
 Built mobile-first and verified at 320 / 360 / 375 / 390 / 414 px, tablet,

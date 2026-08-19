@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowGlyph, ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/SectionHeading";
@@ -39,8 +40,25 @@ export function About() {
             </Reveal>
           </div>
 
-          {/* Pillars, hung off a single vertical rule */}
+          {/* Visual, then pillars hung off a single vertical rule */}
           <div className="lg:col-span-6 lg:col-start-8 xl:col-span-5 xl:col-start-8">
+            <Reveal>
+              <figure className="relative mb-10 overflow-hidden rounded-lg border border-ink-900/12 bg-ink-950">
+                <Image
+                  src="/media/about-growth.jpg"
+                  alt="A rising bar chart and upward arrow rendered in gold against a dark ground."
+                  width={1200}
+                  height={960}
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="h-auto w-full"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/55 via-transparent to-transparent"
+                />
+              </figure>
+            </Reveal>
+
             <ol className="relative border-l border-ink-900/12 pl-6 sm:pl-8">
               {about.pillars.map((pillar, i) => (
                 <Reveal

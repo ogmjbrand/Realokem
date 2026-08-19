@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowGlyph, ButtonLink } from "@/components/ui/Button";
+import { BackgroundVideo } from "@/components/ui/BackgroundVideo";
 import { PerformanceChart } from "@/components/ui/charts";
 import { hero } from "@/content/site";
 import { DEMO_LABEL, demoPortfolioSeries, demoTicker } from "@/content/demo";
@@ -27,8 +28,23 @@ export function Hero() {
       id="top"
       className="relative isolate overflow-hidden bg-ink-950 text-paper-50"
     >
-      {/* Field: engineering grid, a single low emerald wash, and a hairline horizon. */}
+      {/* Field, back to front: footage, scrims that protect the headline,
+          the engineering grid, one low emerald wash, a hairline horizon.
+          The scrims are not decoration — the footage has bright highlights
+          and white text has to clear 4.5:1 over every frame of it. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <BackgroundVideo
+          src="/media/hero-background.mp4"
+          poster="/media/hero-background-poster.jpg"
+          className="absolute inset-0 opacity-60 lg:opacity-80"
+        />
+
+        {/* Vertical veil: seats the footage into the section top and bottom. */}
+        <div className="absolute inset-0 bg-gradient-to-b from-ink-950/94 via-ink-950/72 to-ink-950/94 lg:from-ink-950/88 lg:via-ink-950/58 lg:to-ink-950/88" />
+        {/* Horizontal veil: opaque under the copy on the left, clearing to the
+            right so the footage is actually visible next to the panel. */}
+        <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/72 to-ink-950/28 lg:via-ink-950/62 lg:to-ink-950/12" />
+
         <div className="grid-field absolute inset-0 opacity-70" />
         <div className="absolute left-1/2 top-[-18%] h-[46rem] w-[46rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,var(--color-emerald-700)_0%,transparent_62%)] opacity-30 blur-[60px] lg:left-[68%] lg:w-[58rem]" />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-paper-50/14 to-transparent" />
