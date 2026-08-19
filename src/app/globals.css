@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   REALOKEM DESIGN SYSTEM
+   Institutional finance restraint + modern product craft.
+   Tokens are intentionally narrow: one ink scale, one paper scale,
+   one emerald scale, one brass accent. Nothing else.
+   ========================================================================== */
+
+@theme {
+  /* --- Ink: near-black charcoal, faint cool-green undertone ------------- */
+  --color-ink-950: #070a09;
+  --color-ink-900: #0c100e;
+  --color-ink-850: #111614;
+  --color-ink-800: #171e1b;
+  --color-ink-700: #212926;
+  --color-ink-600: #2e3835;
+  --color-ink-500: #3d4844;
+  /* Two muted greys, because one value cannot clear 4.5:1 against both
+     near-black and near-white. `ink-400` is for light grounds, `ink-350`
+     for dark ones. Using the wrong one fails contrast — check the ground. */
+  --color-ink-400: #636f6c;
+  --color-ink-350: #7d8a85;
+  --color-ink-300: #98a29d;
+  --color-ink-200: #c2c9c5;
+
+  /* --- Paper: warm off-white, never pure #fff --------------------------- */
+  --color-paper-50: #fbfaf8;
+  --color-paper-100: #f4f3ef;
+  --color-paper-200: #e9e8e2;
+  --color-paper-300: #d8d7d0;
+  --color-paper-400: #b6b6ae;
+
+  /* --- Emerald: the single brand chroma --------------------------------- */
+  --color-emerald-50: #edf6f1;
+  --color-emerald-100: #d4e8dd;
+  --color-emerald-200: #a9d2bc;
+  --color-emerald-300: #74b497;
+  --color-emerald-400: #43956f;
+  --color-emerald-500: #2a7c58;
+  --color-emerald-600: #1e6446;
+  --color-emerald-700: #174e37;
+  --color-emerald-800: #123b2a;
+  --color-emerald-900: #0d2a1e;
+  --color-emerald-950: #071a12;
+
+  /* --- Brass: metallic accent, used sparingly --------------------------- */
+  --color-brass-200: #ece0c2;
+  --color-brass-300: #ddc79a;
+  --color-brass-400: #cdb177;
+  --color-brass-500: #b79355;
+  --color-brass-600: #94743f;
+  /* Dark enough for small text on paper. */
+  --color-brass-700: #6f5729;
+
+  /* --- Signal colours (data only) --------------------------------------- */
+  --color-signal-up: #3f9d74;
+  /* Darker sibling for the same signal as text on light grounds. */
+  --color-signal-up-ink: #2a7c58;
+  --color-signal-down: #b4614f;
+  /* Darker sibling for the same signal on light grounds. */
+  --color-signal-down-ink: #9e4f3e;
+
+  /* --- Type ------------------------------------------------------------- */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+
+  /* Fluid display scale — mobile-first, never overflows 320px */
+  --text-display-1: clamp(2.375rem, 1.55rem + 4.1vw, 5.25rem);
+  --text-display-1--line-height: 1.02;
+  --text-display-1--letter-spacing: -0.026em;
+  --text-display-2: clamp(1.875rem, 1.32rem + 2.75vw, 3.75rem);
+  --text-display-2--line-height: 1.06;
+  --text-display-2--letter-spacing: -0.022em;
+  --text-display-3: clamp(1.5rem, 1.2rem + 1.5vw, 2.375rem);
+  --text-display-3--line-height: 1.14;
+  --text-display-3--letter-spacing: -0.018em;
+  --text-lead: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
+  --text-lead--line-height: 1.62;
+
+  /* --- Geometry: crisp, near-square. No pill cards. --------------------- */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  /* --- Motion ----------------------------------------------------------- */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  * {
+    border-color: currentColor;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-paper-50);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv05" 1, "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Hard guarantee against horizontal overflow on small screens.
+       `clip` rather than `hidden`: hidden turns body into a scroll container,
+       which silently breaks `position: sticky` in descendants. */
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Numerals in data contexts must not jitter while animating. */
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-emerald-400);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-emerald-200);
+    color: var(--color-ink-950);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  max-width: 84rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+  @media (width >= 96rem) {
+    padding-inline: 3.5rem;
+  }
+}
+
+/* Section rhythm — consistent vertical cadence across the whole site. */
+@utility section-y {
+  padding-block: clamp(4rem, 3rem + 5vw, 8.5rem);
+}
+
+@utility section-y-tight {
+  padding-block: clamp(3rem, 2.4rem + 3vw, 5.5rem);
+}
+
+/* Fine 1px rules that read as drafting lines rather than borders. */
+@utility rule-light {
+  border-color: color-mix(in oklab, var(--color-ink-900) 11%, transparent);
+}
+
+@utility rule-dark {
+  border-color: color-mix(in oklab, var(--color-paper-50) 12%, transparent);
+}
+
+/* A very quiet paper texture; keeps large flat fields from looking synthetic. */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  }
+}
+
+/* Engineering grid used behind dark hero / CTA fields. */
+@utility grid-field {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--color-paper-50) 5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-paper-50) 5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 72px 72px;
+  background-position: center;
+}
+
+@utility text-balance-tight {
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+}
+
+/* Small caps label used for eyebrows and table headers. */
+@utility label-caps {
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Ensures wide data blocks scroll inside themselves, never the page. */
+@utility scroll-x-contained {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

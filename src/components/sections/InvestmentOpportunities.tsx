@@ -1,0 +1,105 @@
+import { ArrowGlyph, ButtonLink } from "@/components/ui/Button";
+import { MarketIcon } from "@/components/ui/MarketIcon";
+import { Reveal } from "@/components/ui/Reveal";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { opportunities, opportunitiesMeta } from "@/content/site";
+import { cx } from "@/lib/utils";
+
+const volatilityTone = {
+  Lower: "text-emerald-700 border-emerald-600/25 bg-emerald-600/[0.07]",
+  Moderate: "text-brass-700 border-brass-500/35 bg-brass-500/[0.08]",
+  Higher:
+    "text-[color:var(--color-signal-down-ink)] border-[color:var(--color-signal-down-ink)]/25 bg-[color:var(--color-signal-down-ink)]/[0.06]",
+} as const;
+
+export function InvestmentOpportunities() {
+  const lastIndex = opportunities.length - 1;
+
+  return (
+    <section id="investments" className="section-y bg-paper-100">
+      <div className="container-page">
+        <SectionHeading
+          eyebrow={opportunitiesMeta.eyebrow}
+          headline={opportunitiesMeta.headline}
+          body={opportunitiesMeta.body}
+          className="lg:max-w-3xl"
+        />
+
+        {/* One hairline-separated block rather than floating cards: the 1px
+            gap is the grid background showing through. */}
+        <ul className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-ink-900/12 bg-ink-900/12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+          {opportunities.map((o, i) => {
+            /* The final market fills the remaining run so the block closes
+               flush, and switches to a horizontal reading order where there
+               is room for it. */
+            const isWide = i === lastIndex;
+
+            return (
+              <Reveal
+                as="li"
+                key={o.id}
+                delay={i % 3}
+                className={cx(
+                  "group relative flex flex-col bg-paper-50 p-6 transition-colors duration-300 hover:bg-white sm:p-7",
+                  isWide && "sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-center lg:gap-12",
+                )}
+              >
+                <div className={cx(isWide && "lg:max-w-lg")}>
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-ink-900/12 bg-paper-100 text-emerald-700 transition-colors duration-300 group-hover:border-emerald-600/30 group-hover:text-emerald-600">
+                      <MarketIcon name={o.icon} />
+                    </span>
+                    <span
+                      className={cx(
+                        "label-caps rounded-xs border px-2 py-1.5",
+                        volatilityTone[o.volatility],
+                      )}
+                    >
+                      {o.volatility} volatility
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 font-display text-2xl text-ink-900">{o.name}</h3>
+                  <p className="mt-2.5 leading-relaxed text-ink-500">{o.summary}</p>
+                </div>
+
+                <div
+                  className={cx(
+                    "mt-5 flex flex-1 flex-col justify-end",
+                    isWide && "lg:mt-0 lg:max-w-md",
+                  )}
+                >
+                  <p className="border-t border-ink-900/10 pt-4 text-[0.8125rem] leading-relaxed text-ink-500">
+                    <span className="label-caps mr-2 text-ink-400">Context</span>
+                    {o.context}
+                  </p>
+                  <div className="mt-4 flex items-center justify-between gap-4">
+                    <span className="text-[0.75rem] text-ink-400">
+                      Horizon&nbsp;&middot;&nbsp;
+                      <span className="text-ink-700">{o.horizon}</span>
+                    </span>
+                    <ButtonLink
+                      href="/get-started"
+                      variant="ghost"
+                      className="-mr-2 px-2 text-[0.8125rem] text-emerald-700"
+                    >
+                      <span className="sr-only">Explore {o.name}</span>
+                      <span aria-hidden="true">Explore</span>
+                      <ArrowGlyph />
+                    </ButtonLink>
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
+        </ul>
+
+        <Reveal delay={1}>
+          <p className="mt-6 max-w-[80ch] text-[0.8125rem] leading-relaxed text-ink-400">
+            {opportunitiesMeta.disclosure}
+          </p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

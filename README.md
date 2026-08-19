@@ -1,0 +1,128 @@
+# Realokem
+
+Marketing and onboarding website for **Realokem**, an investment platform.
+
+Built mobile-first with Next.js (App Router), React, TypeScript, Tailwind CSS v4
+and Framer Motion.
+
+---
+
+## Getting started
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
+
+| Script | Does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint (`next/core-web-vitals` + TypeScript rules) |
+| `npm run typecheck` | `tsc --noEmit` |
+
+---
+
+## The one rule that shaped this build
+
+Realokem is a financial platform, so **nothing that only Realokem can verify has
+been invented** — no licence numbers, assets under management, investor counts,
+countries served, profit percentages, client testimonials, banking partners,
+awards or security certifications.
+
+Where a fact is missing, the site renders a visibly marked empty slot instead of
+a plausible-sounding number. Those slots are typed as `Placeholder<T>` (i.e.
+`null`) in `src/content/site.ts`, and every one of them is catalogued in
+[`PLACEHOLDERS.md`](./PLACEHOLDERS.md) for the client to fill in.
+
+Illustrative interface data (the dashboard preview, the analytics charts) lives
+in `src/content/demo.ts` and every surface that renders it is labelled
+*"Demonstration interface — sample data"*.
+
+---
+
+## Structure
+
+```
+src/
+  app/
+    layout.tsx              root layout, fonts, metadata, skip link
+    page.tsx                home — composes the 13 sections + JSON-LD
+    about/  contact/  get-started/  login/
+    legal/[slug]/           terms · privacy · risk disclosure · compliance
+    not-found.tsx  sitemap.ts  robots.ts  icon.svg  opengraph-image.tsx
+    globals.css             the design system (tokens + utilities)
+  components/
+    brand/                  wordmark and mark
+    sections/               Navbar, Hero, TrustBar, About,
+                            InvestmentOpportunities, WhyRealokem, HowItWorks,
+                            InvestmentPlans, DashboardPreview, Performance,
+                            Security, Testimonials, FAQ, FinalCTA, Footer
+    forms/                  FormShell + register / login / contact forms
+    ui/                     Button, Field, Reveal, Placeholder, PageHero,
+                            SectionHeading, MarketIcon, charts
+  content/
+    site.ts                 all copy and commercial terms
+    demo.ts                 demonstration data only
+    legal.ts                legal document drafts
+  lib/                      cx, formatters, motion variants
+```
+
+## Design system
+
+Defined once in `src/app/globals.css` under `@theme`, and deliberately narrow:
+one ink scale, one paper scale, one emerald, one brass accent.
+
+- **Type** — Inter for UI and data, Instrument Serif for display. Display sizes
+  are fluid `clamp()` values that never overflow a 320px viewport.
+- **Geometry** — radii top out at 12px. No pill cards.
+- **Two muted greys.** `ink-350` is for dark grounds, `ink-400` for light ones.
+  No single grey clears 4.5:1 against both near-black and near-white, so using
+  the wrong one fails contrast. Same reason for `signal-up-ink` /
+  `signal-down-ink`, which are the light-ground siblings of the signal colours.
+- **Motion** — short distances, sub-500ms, `once: true` scroll reveals.
+  `Reveal` renders a plain element when the visitor prefers reduced motion, and
+  `globals.css` neutralises transitions as a second line of defence.
+
+Charts are hand-built SVG (`components/ui/charts.tsx`) rather than a charting
+dependency: smaller bundle, marks consistent with the rest of the system, and
+exact responsive behaviour. Each carries a text alternative.
+
+## Responsive behaviour
+
+Built mobile-first and verified at 320 / 360 / 375 / 390 / 414 px, tablet,
+laptop and large desktop.
+
+- `body` uses `overflow-x: clip` (not `hidden`) — `hidden` makes the body a
+  scroll container and silently breaks `position: sticky` in descendants.
+- Wide data blocks scroll inside their own container via `.scroll-x-contained`,
+  never the page. Their grid ancestors carry `min-w-0`, because grid items
+  default to `min-width: auto` and would otherwise be stretched to the table's
+  min-content width — which inflates the layout viewport on phones.
+
+## Accessibility
+
+Semantic landmarks, a skip link, one `h1` per page with no heading-level skips,
+labelled form controls with inline errors and an `aria-live` summary, an
+accordion wired with `aria-expanded` / `aria-controls`, visible focus rings,
+touch targets at 44px or larger, and no text below 11px.
+
+All foreground/background pairs used for text meet WCAG AA (4.5:1; 3:1 for
+non-text). The palette is small and fixed, so the pairs are verifiable directly
+from the tokens in `globals.css`.
+
+## SEO
+
+Per-page titles and descriptions, Open Graph and Twitter cards, a generated OG
+image (`opengraph-image.tsx`, built from the live brand tokens), `sitemap.ts`,
+`robots.ts` (which excludes `/login`), and JSON-LD limited to what the site
+actually states — Organization, WebSite and the published FAQ. No ratings,
+founding date or address are emitted, because none have been verified.
+
+## Forms
+
+`/get-started`, `/login` and `/contact` validate on the client and then say
+plainly that nothing has been sent, because no submission endpoint exists yet.
+To connect them, replace the `onSubmit` handler in
+`src/components/forms/FormShell.tsx` and remove the pending notice.
