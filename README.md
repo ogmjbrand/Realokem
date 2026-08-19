@@ -111,6 +111,23 @@ frame. Measured worst case across the loop is 14.7:1 against the 4.5:1
 requirement, at both 390px and 1440px. If the video or the scrim opacities
 change, re-measure rather than eyeballing it.
 
+## Interaction patterns
+
+Two patterns carry the page beyond a static scroll, both taken from motion
+references and rebuilt in the site's own visual language rather than copied:
+
+**Pinned sequence** (`HowItWorks`). On `lg` and up a sticky plate holds the
+current step while the four steps scroll past and take focus in turn. Nothing
+is scroll-jacked — the pin is plain `position: sticky` and the active index
+comes from an IntersectionObserver, so the page scrolls at its normal speed,
+keyboard and find-in-page still work, and it degrades to an ordinary ordered
+list on small screens and under reduced motion.
+
+**Snap carousel** (`SnapCarousel`, used by `InvestmentOpportunities`). Below
+`sm` the markets become one-per-swipe cards. Scrolling is native CSS
+scroll-snap, and the dots are real buttons, so the carousel is operable
+without a touchscreen. From `sm` up the same cards lay out as the grid.
+
 ## Responsive behaviour
 
 Built mobile-first and verified at 320 / 360 / 375 / 390 / 414 px, tablet,

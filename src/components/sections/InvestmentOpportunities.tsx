@@ -2,7 +2,8 @@ import { ArrowGlyph, ButtonLink } from "@/components/ui/Button";
 import { MarketIcon } from "@/components/ui/MarketIcon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { opportunities, opportunitiesMeta } from "@/content/site";
+import { SnapCarousel } from "@/components/ui/SnapCarousel";
+import { opportunities, opportunitiesMeta, type Opportunity } from "@/content/site";
 import { cx } from "@/lib/utils";
 
 const volatilityTone = {
@@ -25,70 +26,36 @@ export function InvestmentOpportunities() {
           className="lg:max-w-3xl"
         />
 
-        {/* One hairline-separated block rather than floating cards: the 1px
-            gap is the grid background showing through. */}
-        <ul className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-ink-900/12 bg-ink-900/12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+        {/* Phones swipe through the markets one at a time; from `sm` up there
+            is room to lay them out as one hairline-separated block. */}
+        <Reveal className="mt-12 sm:hidden">
+          <SnapCarousel
+            label="Investment markets"
+            trackClassName="-mx-5 px-5"
+          >
+            {opportunities.map((o) => (
+              <OpportunityCard key={o.id} o={o} bordered />
+            ))}
+          </SnapCarousel>
+        </Reveal>
+
+        <ul className="mt-12 hidden gap-px overflow-hidden rounded-lg border border-ink-900/12 bg-ink-900/12 sm:grid sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
           {opportunities.map((o, i) => {
             /* The final market fills the remaining run so the block closes
                flush, and switches to a horizontal reading order where there
                is room for it. */
             const isWide = i === lastIndex;
-
             return (
               <Reveal
                 as="li"
                 key={o.id}
                 delay={i % 3}
                 className={cx(
-                  "group relative flex flex-col bg-paper-50 p-6 transition-colors duration-300 hover:bg-white sm:p-7",
-                  isWide && "sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-center lg:gap-12",
+                  "bg-paper-50",
+                  isWide && "sm:col-span-2 lg:col-span-3",
                 )}
               >
-                <div className={cx(isWide && "lg:max-w-lg")}>
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-ink-900/12 bg-paper-100 text-emerald-700 transition-colors duration-300 group-hover:border-emerald-600/30 group-hover:text-emerald-600">
-                      <MarketIcon name={o.icon} />
-                    </span>
-                    <span
-                      className={cx(
-                        "label-caps rounded-xs border px-2 py-1.5",
-                        volatilityTone[o.volatility],
-                      )}
-                    >
-                      {o.volatility} volatility
-                    </span>
-                  </div>
-
-                  <h3 className="mt-5 font-display text-2xl text-ink-900">{o.name}</h3>
-                  <p className="mt-2.5 leading-relaxed text-ink-500">{o.summary}</p>
-                </div>
-
-                <div
-                  className={cx(
-                    "mt-5 flex flex-1 flex-col justify-end",
-                    isWide && "lg:mt-0 lg:max-w-md",
-                  )}
-                >
-                  <p className="border-t border-ink-900/10 pt-4 text-[0.8125rem] leading-relaxed text-ink-500">
-                    <span className="label-caps mr-2 text-ink-400">Context</span>
-                    {o.context}
-                  </p>
-                  <div className="mt-4 flex items-center justify-between gap-4">
-                    <span className="text-[0.75rem] text-ink-400">
-                      Horizon&nbsp;&middot;&nbsp;
-                      <span className="text-ink-700">{o.horizon}</span>
-                    </span>
-                    <ButtonLink
-                      href="/get-started"
-                      variant="ghost"
-                      className="-mr-2 px-2 text-[0.8125rem] text-emerald-700"
-                    >
-                      <span className="sr-only">Explore {o.name}</span>
-                      <span aria-hidden="true">Explore</span>
-                      <ArrowGlyph />
-                    </ButtonLink>
-                  </div>
-                </div>
+                <OpportunityCard o={o} wide={isWide} />
               </Reveal>
             );
           })}
@@ -101,5 +68,73 @@ export function InvestmentOpportunities() {
         </Reveal>
       </div>
     </section>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+
+function OpportunityCard({
+  o,
+  wide = false,
+  bordered = false,
+}: {
+  o: Opportunity;
+  wide?: boolean;
+  bordered?: boolean;
+}) {
+  return (
+    <article
+      className={cx(
+        "group relative flex h-full flex-col bg-paper-50 p-6 transition-colors duration-300 hover:bg-white sm:p-7",
+        bordered && "rounded-lg border border-ink-900/12",
+        wide && "lg:flex-row lg:items-center lg:gap-12",
+      )}
+    >
+      <div className={cx(wide && "lg:max-w-lg")}>
+        <div className="flex items-start justify-between gap-4">
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-ink-900/12 bg-paper-100 text-emerald-700 transition-colors duration-300 group-hover:border-emerald-600/30 group-hover:text-emerald-600">
+            <MarketIcon name={o.icon} />
+          </span>
+          <span
+            className={cx(
+              "label-caps rounded-xs border px-2 py-1.5",
+              volatilityTone[o.volatility],
+            )}
+          >
+            {o.volatility} volatility
+          </span>
+        </div>
+
+        <h3 className="mt-5 font-display text-2xl text-ink-900">{o.name}</h3>
+        <p className="mt-2.5 leading-relaxed text-ink-500">{o.summary}</p>
+      </div>
+
+      <div
+        className={cx(
+          "mt-5 flex flex-1 flex-col justify-end",
+          wide && "lg:mt-0 lg:max-w-md",
+        )}
+      >
+        <p className="border-t border-ink-900/10 pt-4 text-[0.8125rem] leading-relaxed text-ink-500">
+          <span className="label-caps mr-2 text-ink-400">Context</span>
+          {o.context}
+        </p>
+        <div className="mt-4 flex items-center justify-between gap-4">
+          <span className="text-[0.75rem] text-ink-400">
+            Horizon&nbsp;&middot;&nbsp;
+            <span className="text-ink-700">{o.horizon}</span>
+          </span>
+          <ButtonLink
+            href="/get-started"
+            variant="ghost"
+            className="-mr-2 px-2 text-[0.8125rem] text-emerald-700"
+          >
+            <span className="sr-only">Explore {o.name}</span>
+            <span aria-hidden="true">Explore</span>
+            <ArrowGlyph />
+          </ButtonLink>
+        </div>
+      </div>
+    </article>
   );
 }
