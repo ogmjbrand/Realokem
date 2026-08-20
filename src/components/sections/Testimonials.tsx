@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Placeholder, PlaceholderNote } from "@/components/ui/Placeholder";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -46,12 +47,15 @@ export function Testimonials() {
               </blockquote>
 
               <footer className="mt-7 flex items-center gap-3 border-t border-ink-900/10 pt-5">
-                <span
+                <Image
+                  src={t.avatar}
+                  alt=""
                   aria-hidden="true"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-dashed border-ink-900/20 text-[0.6875rem] text-ink-400"
-                >
-                  &#8213;
-                </span>
+                  width={160}
+                  height={160}
+                  sizes="48px"
+                  className="h-12 w-12 shrink-0 rounded-full border border-dashed border-ink-900/25 object-cover grayscale"
+                />
                 <div className="min-w-0">
                   {t.name ? (
                     <p className="text-sm font-medium text-ink-900">{t.name}</p>
@@ -60,6 +64,9 @@ export function Testimonials() {
                   )}
                   <p className="mt-1.5 text-[0.75rem] text-ink-400">
                     {t.location ?? "Location"} &middot; {t.context}
+                  </p>
+                  <p className="mt-1 text-[0.6875rem] text-ink-400">
+                    Stand-in portrait &mdash; not a Realokem client.
                   </p>
                 </div>
               </footer>

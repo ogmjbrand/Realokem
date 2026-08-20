@@ -125,6 +125,9 @@ export type Opportunity = {
   context: string;
   horizon: string;
   volatility: "Lower" | "Moderate" | "Higher";
+  /** Card header image. Decorative — the card never depends on it to read. */
+  image: string;
+  imageAlt: string;
 };
 
 export const opportunities: Opportunity[] = [
@@ -138,6 +141,9 @@ export const opportunities: Opportunity[] = [
       "Prices respond quickly to interest-rate decisions and economic data. Positions can move sharply in short periods.",
     horizon: "Short to medium",
     volatility: "Higher",
+    image: "/media/market-forex.jpg",
+    imageAlt:
+      "Candlestick price bars and stacked coins on a dark blue ground.",
   },
   {
     id: "crypto",
@@ -149,6 +155,9 @@ export const opportunities: Opportunity[] = [
       "An emerging asset class with wide price swings and an evolving regulatory picture across jurisdictions.",
     horizon: "Medium to long",
     volatility: "Higher",
+    image: "/media/market-crypto.jpg",
+    imageAlt:
+      "A globe encircled by gold coins against a dark ground.",
   },
   {
     id: "equities",
@@ -160,6 +169,9 @@ export const opportunities: Opportunity[] = [
       "Returns follow company performance and market sentiment. Values fall as well as rise.",
     horizon: "Long",
     volatility: "Moderate",
+    image: "/media/market-equities.jpg",
+    imageAlt:
+      "A laptop showing a price chart, photographed over the shoulder.",
   },
   {
     id: "commodities",
@@ -171,6 +183,9 @@ export const opportunities: Opportunity[] = [
       "Driven by physical supply and demand, weather and geopolitics — often uncorrelated with equity markets.",
     horizon: "Medium",
     volatility: "Moderate",
+    image: "/media/market-commodities.jpg",
+    imageAlt:
+      "Stacked coins beside abstract market icons on a dark ground.",
   },
   {
     id: "real-estate",
@@ -182,6 +197,9 @@ export const opportunities: Opportunity[] = [
       "Less liquid than listed markets. Sensitive to interest rates and local economic conditions.",
     horizon: "Long",
     volatility: "Lower",
+    image: "/media/market-real-estate.jpg",
+    imageAlt:
+      "A hand reaching toward a ring of property and security icons.",
   },
   {
     id: "energy",
@@ -193,6 +211,9 @@ export const opportunities: Opportunity[] = [
       "Long capital cycles and policy dependence. Sentiment can shift faster than the underlying assets.",
     horizon: "Medium to long",
     volatility: "Moderate",
+    image: "/media/market-energy.jpg",
+    imageAlt:
+      "An upward arrow arcing over an illuminated city skyline.",
   },
   {
     id: "agriculture",
@@ -204,6 +225,9 @@ export const opportunities: Opportunity[] = [
       "Seasonal by nature. Yields and prices are affected by weather, input costs and trade policy.",
     horizon: "Medium to long",
     volatility: "Moderate",
+    image: "/media/market-agriculture.jpg",
+    imageAlt:
+      "Seedlings growing from stacked coins at sunrise.",
   },
 ];
 
@@ -426,6 +450,11 @@ export type Testimonial = {
   name: Placeholder<string>;
   location: Placeholder<string>;
   context: string;
+  /**
+   * Stand-in portrait. NOT a Realokem client — the card says so on its face.
+   * Replace alongside `quote` and `name` when real, consented material lands.
+   */
+  avatar: string;
 };
 
 export const testimonials: Testimonial[] = [
@@ -435,6 +464,7 @@ export const testimonials: Testimonial[] = [
     name: null,
     location: null,
     context: "Long-term portfolio",
+    avatar: "/media/avatar-3.jpg",
   },
   {
     id: "t2",
@@ -442,6 +472,7 @@ export const testimonials: Testimonial[] = [
     name: null,
     location: null,
     context: "First-time investor",
+    avatar: "/media/avatar-2.jpg",
   },
   {
     id: "t3",
@@ -449,6 +480,7 @@ export const testimonials: Testimonial[] = [
     name: null,
     location: null,
     context: "Multi-market allocation",
+    avatar: "/media/avatar-1.jpg",
   },
 ];
 

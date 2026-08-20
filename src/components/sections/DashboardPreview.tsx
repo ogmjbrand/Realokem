@@ -1,3 +1,4 @@
+import { SectionTexture } from "@/components/ui/SectionTexture";
 import { RealokemMark } from "@/components/brand/Logo";
 import { AllocationRing, PerformanceChart } from "@/components/ui/charts";
 import { Reveal } from "@/components/ui/Reveal";
@@ -26,6 +27,7 @@ export function DashboardPreview() {
       className="section-y relative isolate overflow-hidden bg-ink-950 text-paper-50"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <SectionTexture src="/media/tex-dashboard.jpg" opacity="opacity-[0.05]" />
         <div className="grid-field absolute inset-0 opacity-45" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-paper-50/12 to-transparent" />
       </div>

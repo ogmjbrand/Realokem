@@ -71,6 +71,26 @@ regulatory: { authority: "…", reference: "…" }
 It will then render in the security section, and `src/content/legal.ts` →
 `compliance` should be updated to match.
 
+## 5a. Supplied imagery — licence check required
+
+Every image in `public/media/` (except the hero video frames) came from the
+supplied Pinterest set. Provenance and licensing are unknown, so each one
+needs clearing — or replacing — before launch:
+
+- `market-*.jpg` — the seven market card headers
+- `about-growth.jpg` — the About visual
+- `tex-*.jpg`, `cta-backdrop.jpg` — low-opacity section textures
+- `avatar-1..3.jpg` — testimonial stand-in portraits
+
+The stand-in portraits carry a second problem beyond licensing: they are
+photographs of real-looking people presented beside testimonial slots. Each
+card states "Stand-in portrait — not a Realokem client" for exactly that
+reason. Replace them together with the quotes, or drop them.
+
+One supplied image was excluded outright: it showed a competitor's branding
+and an account balance. The avatar cropped from it (`avatar-3.jpg`) is framed
+to keep that screen out of shot — do not re-crop it wider.
+
 ## 5. Testimonials
 
 `site.ts` → `testimonials`. Three slots, all `null`, each rendered with an

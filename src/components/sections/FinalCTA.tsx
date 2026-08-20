@@ -1,3 +1,4 @@
+import { SectionTexture } from "@/components/ui/SectionTexture";
 import { ArrowGlyph, ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { finalCta, legalNotice } from "@/content/site";
@@ -6,6 +7,7 @@ export function FinalCTA() {
   return (
     <section className="relative isolate overflow-hidden bg-ink-950 text-paper-50">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <SectionTexture src="/media/cta-backdrop.jpg" opacity="opacity-[0.10]" />
         <div className="grid-field absolute inset-0 opacity-60" />
         <div className="absolute left-1/2 top-1/2 h-[40rem] w-[64rem] max-w-none -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,var(--color-emerald-800)_0%,transparent_64%)] opacity-45 blur-[80px]" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brass-400/35 to-transparent" />

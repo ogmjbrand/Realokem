@@ -1,3 +1,4 @@
+import { SectionTexture } from "@/components/ui/SectionTexture";
 import Link from "next/link";
 import { Placeholder, PlaceholderNote } from "@/components/ui/Placeholder";
 import { Reveal } from "@/components/ui/Reveal";
@@ -11,6 +12,7 @@ export function Security() {
       className="section-y relative isolate overflow-hidden bg-ink-950 text-paper-50"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <SectionTexture src="/media/tex-security.jpg" opacity="opacity-[0.06]" />
         <div className="absolute right-0 top-0 h-[30rem] w-[30rem] translate-x-1/3 rounded-full bg-[radial-gradient(circle,var(--color-emerald-800)_0%,transparent_66%)] opacity-35 blur-[70px]" />
       </div>
 

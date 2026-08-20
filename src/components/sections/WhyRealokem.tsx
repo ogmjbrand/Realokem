@@ -1,3 +1,4 @@
+import { SectionTexture } from "@/components/ui/SectionTexture";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { whyRealokem } from "@/content/site";
@@ -11,6 +12,7 @@ export function WhyRealokem() {
   return (
     <section id="why" className="section-y relative isolate overflow-hidden bg-ink-950 text-paper-50">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <SectionTexture src="/media/tex-why.jpg" opacity="opacity-[0.06]" />
         <div className="absolute -left-40 top-1/4 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,var(--color-emerald-800)_0%,transparent_65%)] opacity-40 blur-[70px]" />
       </div>
 

@@ -1,4 +1,5 @@
 import { ActivityBars, AllocationRing, Sparkline } from "@/components/ui/charts";
+import { SectionTexture } from "@/components/ui/SectionTexture";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
@@ -20,7 +21,15 @@ const spark = demoPortfolioSeries.map((d) => d.value);
  */
 export function Performance() {
   return (
-    <section id="performance" className="grain section-y bg-paper-50">
+    <section
+      id="performance"
+      className="grain section-y relative isolate overflow-hidden bg-paper-50"
+    >
+      <SectionTexture
+        src="/media/tex-performance.jpg"
+        opacity="opacity-[0.04]"
+        className="-z-10"
+      />
       <div className="container-page">
         <SectionHeading
           eyebrow="Portfolio analytics"

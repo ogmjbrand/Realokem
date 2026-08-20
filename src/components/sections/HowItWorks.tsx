@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowGlyph, ButtonLink } from "@/components/ui/Button";
+import { SectionTexture } from "@/components/ui/SectionTexture";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { howItWorks } from "@/content/site";
@@ -62,6 +63,10 @@ export function HowItWorks() {
           <div className="hidden lg:col-span-5 lg:block">
             <div className="sticky top-28">
               <div className="relative flex min-h-[24rem] flex-col justify-center overflow-hidden rounded-lg border border-ink-900/12 bg-ink-950 p-8 text-paper-50">
+                <SectionTexture
+                  src="/media/tex-howitworks.jpg"
+                  opacity="opacity-[0.09]"
+                />
                 <div
                   aria-hidden="true"
                   className="grid-field pointer-events-none absolute inset-0 opacity-40"

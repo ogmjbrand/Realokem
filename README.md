@@ -111,6 +111,22 @@ frame. Measured worst case across the loop is 14.7:1 against the 4.5:1
 requirement, at both 390px and 1440px. If the video or the scrim opacities
 change, re-measure rather than eyeballing it.
 
+## Imagery
+
+`public/media/` holds the market card headers, the About visual, the
+testimonial stand-ins and a set of section textures, all graded through the
+same pass so they read as one set rather than assorted stock.
+
+The textures (`tex-*.jpg`, `cta-backdrop.jpg`) sit behind dark sections at
+4–10% opacity via `SectionTexture`. At that level a photograph reads as grain
+and depth rather than as a picture, which is the only way stock imagery
+belongs under body copy without competing with it. All of it is decorative:
+empty alt, aria-hidden, never load-bearing.
+
+Card and About images are real content and carry descriptive alt text.
+
+See PLACEHOLDERS.md — this imagery needs a licence check before launch.
+
 ## Interaction patterns
 
 Two patterns carry the page beyond a static scroll, both taken from motion

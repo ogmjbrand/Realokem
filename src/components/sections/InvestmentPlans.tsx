@@ -1,4 +1,5 @@
 import { ArrowGlyph, ButtonLink } from "@/components/ui/Button";
+import { SectionTexture } from "@/components/ui/SectionTexture";
 import { FigurePlaceholder, PlaceholderNote } from "@/components/ui/Placeholder";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -57,12 +58,20 @@ function PlanCard({ plan }: { plan: Plan }) {
   return (
     <article
       className={cx(
-        "relative flex h-full flex-col rounded-lg border p-6 sm:p-8",
+        "relative isolate flex h-full flex-col overflow-hidden rounded-lg border p-6 sm:p-8",
         featured
           ? "border-ink-900 bg-ink-950 text-paper-50 shadow-[0_24px_60px_-32px_rgba(7,10,9,0.75)]"
           : "border-ink-900/12 bg-paper-50",
       )}
     >
+      {featured ? (
+        <SectionTexture
+          src="/media/tex-plans.jpg"
+          opacity="opacity-[0.08]"
+          className="rounded-lg"
+        />
+      ) : null}
+
       {featured ? (
         <span className="label-caps absolute -top-px right-6 rounded-b-xs bg-brass-400 px-2.5 py-1.5 text-ink-950">
           Most complete structure
