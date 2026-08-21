@@ -19,7 +19,7 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0c1a21",
+          background: "#070809",
           padding: "72px",
           fontFamily: "sans-serif",
         }}
@@ -39,7 +39,7 @@ export default function OpengraphImage() {
               strokeWidth="1.6"
               opacity="0.55"
             />
-            <path d="M19.85 2.75 29.25 12.15" stroke="#f3c24e" strokeWidth="1.6" />
+            <path d="M19.85 2.75 29.25 12.15" stroke="#e9b44c" strokeWidth="1.6" />
             <path
               d="M8 22.5l5.6-5.9 4 4.05L24.4 12"
               stroke="#fafaf8"
@@ -76,7 +76,7 @@ export default function OpengraphImage() {
               marginTop: 28,
               fontSize: 30,
               lineHeight: 1.45,
-              color: "#9fb4b9",
+              color: "#a0aaac",
               maxWidth: 820,
             }}
           >
@@ -93,7 +93,7 @@ export default function OpengraphImage() {
             borderTop: "1px solid rgba(251,250,248,0.14)",
             paddingTop: 28,
             fontSize: 22,
-            color: "#7d969d",
+            color: "#7c888b",
           }}
         >
           <div>realokem.com</div>

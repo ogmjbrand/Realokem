@@ -107,7 +107,7 @@ export function Notice({
         "mb-7 rounded-sm border p-4 text-[0.8125rem] leading-relaxed",
         tone === "error"
           ? "border-[color:var(--color-signal-down-ink)]/35 bg-[color:var(--color-signal-down-ink)]/[0.06] text-ink-900"
-          : "border-amber-500/35 bg-amber-500/[0.08] text-ink-900",
+          : "border-gold-500/35 bg-gold-500/[0.08] text-ink-900",
       )}
     >
       {children}

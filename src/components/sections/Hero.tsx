@@ -71,7 +71,7 @@ export function Hero() {
               className="mt-7 font-display text-display-1 text-paper-50"
             >
               {hero.headlineLead}{" "}
-              <span className="relative whitespace-nowrap italic text-amber-400">
+              <span className="relative whitespace-nowrap italic text-gold-400">
                 {hero.headlineAccent}
                 <BrandRule
                   tone="dark"

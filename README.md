@@ -74,11 +74,17 @@ src/
 Defined once in `src/app/globals.css` under `@theme`, and deliberately narrow:
 one ink scale, one paper scale, one emerald, one brass accent.
 
-- **Palette** — taken from the Realokem mark: charcoal-teal ink, a teal
-  primary, and amber (the mark's orange and gold) as the emphasis accent.
-  Teal carries interaction — buttons, links, active states. Amber carries
-  emphasis — the hero accent word, the featured plan badge, key figures.
-  Mixing those roles is what makes a two-accent palette look accidental.
+- **Palette** — the four colours of the Realokem logo: near-black ink (the
+  ground the mark sits on), teal, orange and gold. Teal carries interaction —
+  buttons, links, active states, the "up" signal. Gold carries brand
+  identity — the wordmark, the hero accent word, the featured plan badge.
+  Orange is the third band, used in the brand rule and market accents.
+  Keeping those roles apart is what stops a multi-accent palette reading as
+  accidental.
+- **The wordmark is metallic**, as it is in the logo: a gold gradient clipped
+  to the glyphs, with `text-gold-400` as the fallback where background-clip
+  is unsupported. The lockup carries the logo's "Invest · Grow · Secure"
+  line in the footer.
 - **Brand device** — `BrandRule` / `BrandSeam` reduce the mark's four-band
   banding to a rule. It sits under every section eyebrow and along the seams
   between fields, so the page keeps referring to the logo without repeating

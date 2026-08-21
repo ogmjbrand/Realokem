@@ -4,25 +4,25 @@
    REALOKEM DESIGN SYSTEM
    Institutional finance restraint + modern product craft.
    Tokens are intentionally narrow: one ink scale, one paper scale,
-   one teal scale, one amber accent. Nothing else.
+   one teal scale, orange and gold from the mark. Nothing else.
    ========================================================================== */
 
 @theme {
-  /* --- Ink: deep charcoal-teal, read off the dark bands of the mark ---- */
-  --color-ink-950: #0c1a21;
-  --color-ink-900: #11242c;
-  --color-ink-850: #162c35;
-  --color-ink-800: #1c353f;
-  --color-ink-700: #26424c;
-  --color-ink-600: #33525c;
-  --color-ink-500: #3f606a;
+  /* --- Ink: the mark sits on near-black, so the site ground does too --- */
+  --color-ink-950: #070809;
+  --color-ink-900: #0c0e0f;
+  --color-ink-850: #111415;
+  --color-ink-800: #16191b;
+  --color-ink-700: #1f2426;
+  --color-ink-600: #2b3133;
+  --color-ink-500: #3a4143;
   /* Two muted greys, because one value cannot clear 4.5:1 against both
      near-black and near-white. `ink-400` is for light grounds, `ink-350`
      for dark ones. Using the wrong one fails contrast — check the ground. */
-  --color-ink-400: #566f78;
-  --color-ink-350: #7d969d;
-  --color-ink-300: #9fb4b9;
-  --color-ink-200: #c6d3d6;
+  --color-ink-400: #545e61;
+  --color-ink-350: #7c888b;
+  --color-ink-300: #a0aaac;
+  --color-ink-200: #c7cfd0;
 
   /* --- Paper: warm off-white, never pure #fff --------------------------- */
   --color-paper-50: #fafaf8;
@@ -31,32 +31,36 @@
   --color-paper-300: #d5d6d1;
   --color-paper-400: #b5b7b2;
 
-  /* --- Teal: the primary brand chroma, from the mark's mid band --------- */
-  --color-teal-50: #edf4f2;
-  --color-teal-100: #d2e4e0;
-  --color-teal-200: #a7cac3;
-  --color-teal-300: #74aaa0;
-  --color-teal-400: #4a8b7f;
-  --color-teal-500: #3a6e64;
-  --color-teal-600: #2f5b53;
-  --color-teal-700: #254842;
-  --color-teal-800: #1c3833;
-  --color-teal-900: #142825;
+  /* --- Teal: the jewel green bands of the monogram --------------------- */
+  --color-teal-50: #e9f3f1;
+  --color-teal-100: #cbe5e0;
+  --color-teal-200: #9ccfc6;
+  --color-teal-300: #63b3a6;
+  --color-teal-400: #2e9484;
+  --color-teal-500: #12796c;
+  --color-teal-600: #0f6156;
+  --color-teal-700: #0c4b43;
+  --color-teal-800: #0a3a34;
+  --color-teal-900: #072826;
 
-  /* --- Amber: the orange and gold bands. Secondary, used sparingly. ----- */
-  --color-amber-200: #f8e0a6;
-  --color-amber-300: #f5d07a;
-  --color-amber-400: #f3c24e;
-  --color-amber-500: #e4872c;
-  /* Darker sibling for amber used as a graphic or text on paper. */
-  --color-amber-550: #c2661a;
-  --color-amber-600: #c46f1f;
-  --color-amber-700: #8f5416;
+  /* --- Orange: the mid band ------------------------------------------- */
+  --color-orange-400: #f79a4a;
+  --color-orange-500: #f1801f;
+  --color-orange-600: #c96716;
+  --color-orange-700: #954d11;
+
+  /* --- Gold: metallic, and the wordmark itself. A primary, not a trim. -- */
+  --color-gold-200: #f7e3ae;
+  --color-gold-300: #f0ce84;
+  --color-gold-400: #e9b44c;
+  --color-gold-500: #d4a017;
+  --color-gold-600: #a87c12;
+  --color-gold-700: #7a5a0d;
 
   /* --- Signal colours (data only) --------------------------------------- */
-  --color-signal-up: #4a8b7f;
-  --color-signal-up-ink: #2f5b53;
-  --color-signal-down: #d0715c;
+  --color-signal-up: #2e9484;
+  --color-signal-up-ink: #0f6156;
+  --color-signal-down: #e0705a;
   --color-signal-down-ink: #a8443a;
 
   /* --- Type ------------------------------------------------------------- */

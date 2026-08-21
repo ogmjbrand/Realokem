@@ -20,8 +20,13 @@ export function Footer() {
               className="inline-flex items-center gap-3 rounded-xs text-paper-50"
             >
               <RealokemMark className="h-9 w-9" />
-              <span className="text-base font-semibold uppercase leading-none tracking-[0.2em]">
-                {site.name}
+              <span className="flex flex-col gap-1.5">
+                <span className="bg-gradient-to-b from-gold-200 via-gold-400 to-gold-600 bg-clip-text text-base font-semibold uppercase leading-none tracking-[0.2em] text-gold-400 [-webkit-text-fill-color:transparent]">
+                  {site.name}
+                </span>
+                <span className="text-[0.5625rem] uppercase leading-none tracking-[0.34em] text-gold-500">
+                  Invest &middot; Grow &middot; Secure
+                </span>
               </span>
             </Link>
             <p className="mt-6 max-w-[38ch] text-sm leading-relaxed text-ink-350">

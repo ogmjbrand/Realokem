@@ -72,7 +72,7 @@ export function Navbar() {
         aria-label="Primary"
         className="container-page flex h-16 items-center justify-between gap-4 lg:h-20"
       >
-        <LogoLink className="text-paper-50" />
+        <LogoLink className="text-paper-50" gold />
 
         {/* Desktop navigation */}
         <ul className="hidden items-center gap-1 lg:flex">

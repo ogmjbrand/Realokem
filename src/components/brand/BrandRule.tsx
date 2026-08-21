@@ -12,18 +12,19 @@ import { cx } from "@/lib/utils";
  * Purely decorative, so it is hidden from assistive technology.
  */
 
+/* The mark's four colours, in the order they band across the monogram. */
 const BANDS = [
-  "bg-ink-700",
-  "bg-teal-500",
-  "bg-amber-500",
-  "bg-amber-400",
+  "bg-ink-800",
+  "bg-teal-600",
+  "bg-orange-500",
+  "bg-gold-400",
 ] as const;
 
 const BANDS_ON_DARK = [
-  "bg-paper-50/25",
+  "bg-paper-50/20",
   "bg-teal-400",
-  "bg-amber-500",
-  "bg-amber-400",
+  "bg-orange-500",
+  "bg-gold-400",
 ] as const;
 
 export function BrandRule({
@@ -64,9 +65,9 @@ export function BrandSeam({ className }: { className?: string }) {
       className={cx("flex h-[3px] w-full overflow-hidden", className)}
     >
       <span className="h-full w-[38%] bg-ink-800" />
-      <span className="h-full w-[24%] bg-teal-500" />
-      <span className="h-full w-[22%] bg-amber-500" />
-      <span className="h-full w-[16%] bg-amber-400" />
+      <span className="h-full w-[24%] bg-teal-600" />
+      <span className="h-full w-[22%] bg-orange-500" />
+      <span className="h-full w-[16%] bg-gold-400" />
     </div>
   );
 }

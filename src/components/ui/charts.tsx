@@ -37,7 +37,7 @@ export function PerformanceChart({
 }: {
   values: number[];
   className?: string;
-  tone?: "teal" | "amber";
+  tone?: "teal" | "gold";
   showGrid?: boolean;
   label: string;
 }) {
@@ -48,7 +48,7 @@ export function PerformanceChart({
   const line = toPath(values, W, H);
   const area = `${line} L${W},${H} L0,${H} Z`;
   const stroke =
-    tone === "teal" ? "var(--color-teal-400)" : "var(--color-amber-400)";
+    tone === "teal" ? "var(--color-teal-400)" : "var(--color-gold-400)";
 
   return (
     <div className={cx("relative w-full", className)}>

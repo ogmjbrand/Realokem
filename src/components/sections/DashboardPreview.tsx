@@ -427,7 +427,7 @@ function StatusPill({ status }: { status: string }) {
       className={cx(
         "inline-flex items-center gap-1.5 whitespace-nowrap rounded-xs border px-2 py-1 text-[0.6875rem]",
         processing
-          ? "border-amber-400/30 bg-amber-400/10 text-amber-300"
+          ? "border-gold-400/30 bg-gold-400/10 text-gold-300"
           : "border-teal-400/25 bg-teal-400/10 text-teal-300",
       )}
     >
@@ -435,7 +435,7 @@ function StatusPill({ status }: { status: string }) {
         aria-hidden="true"
         className={cx(
           "h-1 w-1 rounded-full",
-          processing ? "bg-amber-400" : "bg-teal-400",
+          processing ? "bg-gold-400" : "bg-teal-400",
         )}
       />
       {status}

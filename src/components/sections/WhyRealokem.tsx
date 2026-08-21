@@ -46,7 +46,7 @@ export function WhyRealokem() {
                   <span
                     data-numeric
                     aria-hidden="true"
-                    className="font-display text-lg leading-none text-teal-300/85 transition-colors duration-300 group-hover:text-amber-400 sm:text-xl"
+                    className="font-display text-lg leading-none text-teal-300/85 transition-colors duration-300 group-hover:text-gold-400 sm:text-xl"
                   >
                     {p.index}
                   </span>

@@ -8,7 +8,7 @@ import { cx } from "@/lib/utils";
  * with an ascending stroke passing through it. Security and growth in one
  * geometric figure, legible down to 20px. The wordmark is set in the UI
  * typeface at wide tracking so it reads as institutional rather than
- * decorative; the amber keyline is the only ornament.
+ * decorative; the gold keyline is the only ornament.
  */
 
 export function RealokemMark({
@@ -36,7 +36,7 @@ export function RealokemMark({
       {/* The cut edge, drawn heavier — the aperture. */}
       <path
         d="M19.85 2.75 29.25 12.15"
-        stroke={accent ? "var(--color-amber-400)" : "currentColor"}
+        stroke={accent ? "var(--color-gold-400)" : "currentColor"}
         strokeWidth="1.6"
       />
       {/* Ascending stroke. */}
@@ -56,16 +56,38 @@ export function Wordmark({
   className,
   markClassName,
   showMark = true,
+  gold = false,
+  tagline = false,
 }: {
   className?: string;
   markClassName?: string;
   showMark?: boolean;
+  /** Render the wordmark in the mark's metallic gold. Dark grounds only. */
+  gold?: boolean;
+  /** Show the "Invest · Grow · Secure" line from the logo lockup. */
+  tagline?: boolean;
 }) {
   return (
     <span className={cx("inline-flex items-center gap-2.5", className)}>
       {showMark ? <RealokemMark className={cx("h-7 w-7", markClassName)} /> : null}
-      <span className="text-[0.9375rem] font-semibold uppercase leading-none tracking-[0.2em]">
-        Realokem
+      <span className="flex flex-col gap-1">
+        <span
+          className={cx(
+            "text-[0.9375rem] font-semibold uppercase leading-none tracking-[0.2em]",
+            /* The wordmark is metallic in the mark, so it is metallic here:
+               a gold gradient clipped to the glyphs. `text-gold-400` is the
+               fallback wherever background-clip is unsupported. */
+            gold &&
+              "bg-gradient-to-b from-gold-200 via-gold-400 to-gold-600 bg-clip-text text-gold-400 [-webkit-text-fill-color:transparent]",
+          )}
+        >
+          Realokem
+        </span>
+        {tagline ? (
+          <span className="text-[0.5rem] uppercase leading-none tracking-[0.34em] text-gold-500">
+            Invest &middot; Grow &middot; Secure
+          </span>
+        ) : null}
       </span>
     </span>
   );
@@ -74,9 +96,13 @@ export function Wordmark({
 export function LogoLink({
   className,
   markClassName,
+  gold = false,
+  tagline = false,
 }: {
   className?: string;
   markClassName?: string;
+  gold?: boolean;
+  tagline?: boolean;
 }) {
   return (
     <Link
@@ -84,7 +110,7 @@ export function LogoLink({
       aria-label="Realokem — home"
       className={cx("inline-flex items-center rounded-xs", className)}
     >
-      <Wordmark markClassName={markClassName} />
+      <Wordmark markClassName={markClassName} gold={gold} tagline={tagline} />
     </Link>
   );
 }

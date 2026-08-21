@@ -9,7 +9,7 @@ import { cx } from "@/lib/utils";
 
 const volatilityTone = {
   Lower: "text-teal-700 border-teal-600/25 bg-teal-600/[0.07]",
-  Moderate: "text-amber-700 border-amber-500/35 bg-amber-500/[0.08]",
+  Moderate: "text-gold-700 border-gold-500/35 bg-gold-500/[0.08]",
   Higher:
     "text-[color:var(--color-signal-down-ink)] border-[color:var(--color-signal-down-ink)]/25 bg-[color:var(--color-signal-down-ink)]/[0.06]",
 } as const;

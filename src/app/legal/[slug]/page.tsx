@@ -90,7 +90,7 @@ export default async function LegalPage({ params }: Params) {
             {/* Document */}
             <article className="lg:col-span-8 lg:col-start-5">
               <Reveal>
-                <div className="rounded-lg border border-amber-500/35 bg-amber-500/[0.07] p-5 sm:p-6">
+                <div className="rounded-lg border border-gold-500/35 bg-gold-500/[0.07] p-5 sm:p-6">
                   <h2 className="text-[0.9375rem] font-medium text-ink-900">
                     Draft for legal review
                   </h2>

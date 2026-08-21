@@ -73,7 +73,7 @@ function PlanCard({ plan }: { plan: Plan }) {
       ) : null}
 
       {featured ? (
-        <span className="label-caps absolute -top-px right-6 rounded-b-xs bg-amber-400 px-2.5 py-1.5 text-ink-950">
+        <span className="label-caps absolute -top-px right-6 rounded-b-xs bg-gold-400 px-2.5 py-1.5 text-ink-950">
           Most complete structure
         </span>
       ) : null}

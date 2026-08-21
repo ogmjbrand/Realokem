@@ -30,7 +30,7 @@ export function Testimonials() {
             >
               <div className="flex items-center justify-between gap-3">
                 <QuoteGlyph />
-                <span className="label-caps rounded-xs border border-amber-500/35 bg-amber-500/[0.08] px-2 py-1.5 text-amber-700">
+                <span className="label-caps rounded-xs border border-gold-500/35 bg-gold-500/[0.08] px-2 py-1.5 text-gold-700">
                   Awaiting client quote
                 </span>
               </div>
