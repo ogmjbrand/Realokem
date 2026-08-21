@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/sections/Hero";
+import { CapitalHero } from "@/components/sections/CapitalHero";
+import { DealTerminal } from "@/components/sections/DealTerminal";
+import { ReturnCalculator } from "@/components/sections/ReturnCalculator";
+import { TrustWall } from "@/components/sections/TrustWall";
 import { TrustBar } from "@/components/sections/TrustBar";
 import { About } from "@/components/sections/About";
-import { InvestmentOpportunities } from "@/components/sections/InvestmentOpportunities";
 import { WhyRealokem } from "@/components/sections/WhyRealokem";
 import { HowItWorks } from "@/components/sections/HowItWorks";
-import { InvestmentPlans } from "@/components/sections/InvestmentPlans";
 import { DashboardPreview } from "@/components/sections/DashboardPreview";
 import { Performance } from "@/components/sections/Performance";
-import { Security } from "@/components/sections/Security";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { FAQ } from "@/components/sections/FAQ";
 import { FinalCTA } from "@/components/sections/FinalCTA";
@@ -63,16 +63,16 @@ export default function HomePage() {
         // Static, author-controlled content — no user input reaches this string.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Hero />
+      <CapitalHero />
       <TrustBar />
+      <DealTerminal />
+      <ReturnCalculator />
       <About />
-      <InvestmentOpportunities />
-      <WhyRealokem />
       <HowItWorks />
-      <InvestmentPlans />
       <DashboardPreview />
+      <TrustWall />
       <Performance />
-      <Security />
+      <WhyRealokem />
       <Testimonials />
       <FAQ />
       <FinalCTA />

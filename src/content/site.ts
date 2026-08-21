@@ -29,11 +29,11 @@ export const site = {
 /* -------------------------------------------------------------------------- */
 
 export const primaryNav = [
-  { label: "Home", href: "/#top" },
-  { label: "About", href: "/#about" },
-  { label: "Investments", href: "/#investments" },
+  { label: "Opportunities", href: "/#opportunities" },
+  { label: "Model returns", href: "/#model" },
   { label: "How it works", href: "/#how-it-works" },
-  { label: "Plans", href: "/#plans" },
+  { label: "Trust", href: "/#trust" },
+  { label: "About", href: "/#about" },
   { label: "FAQ", href: "/#faq" },
 ] as const;
 

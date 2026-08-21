@@ -1,5 +1,29 @@
 # Placeholders — what Realokem still needs to supply
 
+## 0. BLOCKING — figures and assets in the new investment content
+
+`src/content/deals.ts` carries the numbers from the brief: ₦48.2B capital
+deployed, 126 assets, 18 markets, 14.8% average target yield, and the per-deal
+economics (asset value, target IRR, equity multiple, hold, funded %).
+
+**None of these have been verified by this build.** They are rendered as
+supplied, with every projection labelled a target and carrying its
+disclaimer. Before launch each must be checked against the underlying deal
+documents and the SPV records, because they are the figures an investor will
+rely on.
+
+Also outstanding for this content:
+
+- **Property photography.** The deal records currently reuse the generic
+  stock images from the Pinterest set — a smart-home composite is standing in
+  for a Lekki waterfront development. Real photography or renders per asset
+  are needed; this is the most visible content gap on the page.
+- **The logo file.** The site still uses a stand-in RK monogram built to the
+  logo's visual language. The supplied artwork has never reached the
+  filesystem — send it as PNG/SVG and it replaces the mark, favicon and OG
+  card.
+
+
 This site was built under a strict rule: **nothing that only Realokem can verify
 has been invented.** No licence numbers, no assets under management, no investor
 counts, no countries served, no profit percentages, no client testimonials, no

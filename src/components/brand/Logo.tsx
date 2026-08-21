@@ -21,7 +21,7 @@ export function RealokemMark({
   const uid = useId().replace(/:/g, "");
   return (
     <svg
-      viewBox="0 0 44 34"
+      viewBox="0 0 40 30"
       fill="none"
       aria-hidden="true"
       className={cx("shrink-0", className)}
@@ -46,25 +46,27 @@ export function RealokemMark({
         </linearGradient>
       </defs>
 
-      {/* The orbit arc that sits behind the monogram in the logo. */}
+      {/* The orbit arc from the logo, kept light so it frames the monogram
+          instead of crowding it at small sizes. */}
       {accent ? (
         <path
-          d="M6 15.5A16 12 0 0 1 38 15.5"
+          d="M3 11A18 11 0 0 1 37 11"
           stroke={`url(#rk-ring-${uid})`}
-          strokeWidth="1.6"
+          strokeWidth="1.3"
           strokeLinecap="round"
           fill="none"
+          opacity="0.75"
         />
       ) : null}
 
       <text
-        x="22"
-        y="31"
+        x="20"
+        y="29"
         textAnchor="middle"
         fontFamily="var(--font-inter), system-ui, sans-serif"
-        fontSize="27"
+        fontSize="26"
         fontWeight="800"
-        letterSpacing="-1.4"
+        letterSpacing="-1.2"
         fill={`url(#rk-${uid})`}
         stroke="var(--color-gold-500)"
         strokeWidth="0.7"
@@ -93,7 +95,7 @@ export function Wordmark({
 }) {
   return (
     <span className={cx("inline-flex items-center gap-2.5", className)}>
-      {showMark ? <RealokemMark className={cx("h-7 w-7", markClassName)} /> : null}
+      {showMark ? <RealokemMark className={cx("h-8 w-10", markClassName)} /> : null}
       <span className="flex flex-col gap-1">
         <span
           className={cx(

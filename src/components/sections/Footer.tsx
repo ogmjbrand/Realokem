@@ -19,7 +19,7 @@ export function Footer() {
               aria-label="Realokem — home"
               className="inline-flex items-center gap-3 rounded-xs text-paper-50"
             >
-              <RealokemMark className="h-9 w-9" />
+              <RealokemMark className="h-10 w-12" />
               <span className="flex flex-col gap-1.5">
                 <span className="bg-gradient-to-b from-gold-200 via-gold-400 to-gold-600 bg-clip-text text-base font-semibold uppercase leading-none tracking-[0.2em] text-gold-400 [-webkit-text-fill-color:transparent]">
                   {site.name}
