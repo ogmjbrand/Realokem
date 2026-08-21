@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { CapitalHero } from "@/components/sections/CapitalHero";
+import { FundingAndReferral } from "@/components/sections/FundingAndReferral";
+import { InvestmentPlans } from "@/components/sections/InvestmentPlans";
 import { DealTerminal } from "@/components/sections/DealTerminal";
 import { ReturnCalculator } from "@/components/sections/ReturnCalculator";
 import { TrustWall } from "@/components/sections/TrustWall";
@@ -69,7 +71,9 @@ export default function HomePage() {
       <ReturnCalculator />
       <About />
       <HowItWorks />
+      <InvestmentPlans />
       <DashboardPreview />
+      <FundingAndReferral />
       <TrustWall />
       <Performance />
       <WhyRealokem />

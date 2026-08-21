@@ -8,9 +8,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { calculator } from "@/content/deals";
 import { EASE_OUT } from "@/lib/motion";
 
-const naira = new Intl.NumberFormat("en-NG", {
+const money = new Intl.NumberFormat("en-US", {
   style: "currency",
-  currency: "NGN",
+  currency: "USD",
   maximumFractionDigits: 0,
 });
 
@@ -64,7 +64,7 @@ export function ReturnCalculator() {
                 <Field
                   id={`${uid}-amount`}
                   label="Commitment"
-                  display={naira.format(amount)}
+                  display={money.format(amount)}
                   value={amount}
                   onChange={setAmount}
                   {...bounds.amount}
@@ -102,20 +102,20 @@ export function ReturnCalculator() {
                   transition={{ duration: 0.28, ease: EASE_OUT }}
                   className="mt-4 font-display text-[2.25rem] leading-none text-paper-50 sm:text-5xl"
                 >
-                  {naira.format(Math.round(result))}
+                  {money.format(Math.round(result))}
                 </motion.p>
 
                 <dl className="mt-8 grid grid-cols-2 gap-px bg-paper-50/10">
                   <div className="bg-ink-900 py-4 pr-4">
                     <dt className="label-caps text-ink-350">Committed</dt>
                     <dd data-numeric className="mt-2 text-lg text-paper-50">
-                      {naira.format(amount)}
+                      {money.format(amount)}
                     </dd>
                   </div>
                   <div className="bg-ink-900 py-4 pl-4">
                     <dt className="label-caps text-ink-350">Projected gain</dt>
                     <dd data-numeric className="mt-2 text-lg text-teal-300">
-                      +{naira.format(Math.round(gain))}
+                      +{money.format(Math.round(gain))}
                     </dd>
                   </div>
                 </dl>

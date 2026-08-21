@@ -115,12 +115,18 @@ export function RegisterForm() {
                 <option value="" disabled>
                   Select a country
                 </option>
+                <option>Australia</option>
+                <option>Canada</option>
+                <option>France</option>
+                <option>Germany</option>
+                <option>Hong Kong SAR</option>
+                <option>Ireland</option>
+                <option>Netherlands</option>
+                <option>Singapore</option>
+                <option>Switzerland</option>
+                <option>United Arab Emirates</option>
                 <option>United Kingdom</option>
                 <option>United States</option>
-                <option>Nigeria</option>
-                <option>Canada</option>
-                <option>South Africa</option>
-                <option>United Arab Emirates</option>
                 <option>Other</option>
               </Select>
             </Field>

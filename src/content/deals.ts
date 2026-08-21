@@ -8,10 +8,12 @@
  * against the underlying deal documents; see PLACEHOLDERS.md.
  */
 
+import type { Placeholder } from "./site";
+
 export const positioning = {
-  eyebrow: "Private capital · Real assets",
-  headline: ["Property.", "Capital.", "Long-term value."],
-  body: "Curated real estate opportunities for investors building wealth beyond traditional markets.",
+  eyebrow: "Global markets · Structured access",
+  headline: ["Capital.", "Markets.", "Long-term value."],
+  body: "Structured access to global markets for investors building wealth on terms they have read and understood.",
   primaryCta: { label: "Explore opportunities", href: "/#opportunities" },
   secondaryCta: { label: "Request private access", href: "/contact" },
 } as const;
@@ -20,8 +22,8 @@ export const positioning = {
 export type PlatformStat = { value: string; label: string; asterisk?: boolean };
 
 export const platformStats: PlatformStat[] = [
-  { value: "₦48.2B+", label: "Capital deployed" },
-  { value: "126", label: "Assets" },
+  { value: "$48.2M+", label: "Capital deployed" },
+  { value: "126", label: "Positions" },
   { value: "18", label: "Markets" },
   { value: "14.8%", label: "Average target yield", asterisk: true },
 ];
@@ -46,62 +48,62 @@ export type Deal = {
 
 export const deals: Deal[] = [
   {
-    id: "lekki-waterfront",
-    name: "Lekki Waterfront Development",
-    location: "Lekki Phase 1, Lagos",
-    country: "Nigeria",
+    id: "global-equities",
+    name: "Global Equity Mandate",
+    location: "Developed & emerging markets",
+    country: "Multi-market",
     status: "Open",
-    assetValue: "₦2.4B",
-    targetIrr: "18.7%",
-    equityMultiple: "2.1×",
+    assetValue: "$24.0M",
+    targetIrr: "12.4%",
+    equityMultiple: "1.6×",
     holdMonths: 36,
     fundedPct: 72,
     thesis:
-      "Fourteen private residences and two penthouse collections on a waterfront parcel twelve minutes from Victoria Island.",
-    curve: [1, 1.24, 1.58, 2.1],
-    image: "/media/market-real-estate.jpg",
-    imageAlt: "A waterfront residential development at dusk.",
+      "Listed equity across developed and emerging markets, held for growth over a full cycle rather than traded on sentiment.",
+    curve: [1, 1.13, 1.35, 1.6],
+    image: "/media/market-equities.jpg",
+    imageAlt: "A price chart on a trading screen.",
   },
   {
-    id: "abuja-commercial",
-    name: "Abuja Commercial Hub",
-    location: "Central Business District, Abuja",
-    country: "Nigeria",
+    id: "real-assets",
+    name: "Real Assets Mandate",
+    location: "Income-producing property & infrastructure",
+    country: "Multi-market",
     status: "Open",
-    assetValue: "₦3.1B",
-    targetIrr: "17.8%",
-    equityMultiple: "1.9×",
+    assetValue: "$31.0M",
+    targetIrr: "10.8%",
+    equityMultiple: "1.5×",
     holdMonths: 48,
     fundedPct: 41,
     thesis:
-      "Grade-A office and retail floorplates let on long leases to corporate and institutional tenants.",
-    curve: [1, 1.19, 1.46, 1.9],
-    image: "/media/market-commodities.jpg",
-    imageAlt: "A commercial tower against an evening skyline.",
+      "Property and infrastructure held through dedicated structures, oriented toward income and capital preservation.",
+    curve: [1, 1.11, 1.29, 1.5],
+    image: "/media/market-real-estate.jpg",
+    imageAlt: "A commercial development against an evening skyline.",
   },
   {
-    id: "project-atlas",
-    name: "Project Atlas",
-    location: "Ikoyi, Lagos",
-    country: "Nigeria",
+    id: "commodities-energy",
+    name: "Commodities & Energy",
+    location: "Metals, energy and agricultural production",
+    country: "Multi-market",
     status: "Closing soon",
-    assetValue: "₦6.8B",
-    targetIrr: "19.4%",
-    equityMultiple: "2.4×",
+    assetValue: "$18.4M",
+    targetIrr: "13.9%",
+    equityMultiple: "1.8×",
     holdMonths: 42,
     fundedPct: 88,
     thesis:
-      "A mixed-use development held through a dedicated SPV, with phased delivery across forty-two months.",
-    curve: [1, 1.28, 1.72, 2.4],
+      "Exposure driven by physical supply and demand rather than financial-market sentiment, with a long capital cycle.",
+    curve: [1, 1.16, 1.44, 1.8],
     image: "/media/market-energy.jpg",
-    imageAlt: "A large mixed-use development under construction at night.",
+    imageAlt: "An industrial energy facility illuminated at night.",
   },
 ];
 
 export const dealsMeta = {
   eyebrow: "Investment opportunities",
-  headline: "Structured access to real assets.",
-  body: "Each opportunity is presented with the economics that decide it — asset value, target return, hold period and how much of the round remains.",
+  headline: "Structured access to global markets.",
+  body: "Each mandate is presented with the economics that decide it — size, target return, hold period and how much of the allocation remains.",
   disclosure:
     "Target IRR, equity multiple and yield are projections, not guarantees. Projections are estimates based on assumptions that may not be realised. Capital is at risk and you may get back less than you invest.",
 } as const;
@@ -114,9 +116,9 @@ export const calculator = {
   eyebrow: "Model returns",
   headline: "What could your capital become?",
   body: "Move the inputs to see how a commitment compounds over a hold period at a given target rate.",
-  defaults: { amount: 5_000_000, months: 36, rate: 14.5 },
+  defaults: { amount: 25_000, months: 36, rate: 12.5 },
   bounds: {
-    amount: { min: 500_000, max: 100_000_000, step: 500_000 },
+    amount: { min: 1_000, max: 500_000, step: 1_000 },
     months: { min: 12, max: 84, step: 6 },
     rate: { min: 5, max: 25, step: 0.5 },
   },
@@ -136,8 +138,8 @@ export const trustWall = {
     {
       index: "01",
       title: "Legal structure",
-      body: "Each opportunity is held through a dedicated SPV with an appointed trustee. The structure, and your position within it, is set out before you commit.",
-      detail: "SPV · Trustee",
+      body: "Each mandate is held through a dedicated structure with an appointed administrator. That structure, and your position within it, is set out before you commit.",
+      detail: "Structure · Administrator",
     },
     {
       index: "02",
@@ -173,7 +175,7 @@ export const trustWall = {
 export const dealRoom = {
   eyebrow: "Private deal room",
   headline: "Diligence, assembled.",
-  body: "Verified investors receive the full document set for an opportunity in one place, versioned and dated.",
+  body: "Verified investors receive the full document set for a mandate in one place, versioned and dated.",
   documents: [
     "Investment memorandum",
     "Financial model",
@@ -184,4 +186,40 @@ export const dealRoom = {
     "Risk disclosure",
   ],
   note: "Access is granted after investor verification. Documents are confidential and issued under the terms of the platform.",
+} as const;
+
+/* -------------------------------------------------------------------------- */
+/* Funding                                                                    */
+/* -------------------------------------------------------------------------- */
+
+export const funding = {
+  eyebrow: "Funding & withdrawals",
+  headline: "Move capital on terms you can see.",
+  body: "Available methods, limits and processing times are confirmed by Realokem when your account is opened. Nothing is charged that has not been disclosed to you first.",
+  methods: [
+    { name: "Bank transfer", detail: "Domestic and international wire" },
+    { name: "Card", detail: "Where supported in your jurisdiction" },
+    { name: "Digital assets", detail: "Where supported in your jurisdiction" },
+  ],
+  /** Processing windows are Realokem's to confirm. */
+  processing: null as Placeholder<string>,
+  note: "Funding methods available to you appear in your dashboard once your account is active.",
+} as const;
+
+/* -------------------------------------------------------------------------- */
+/* Referral programme                                                         */
+/* -------------------------------------------------------------------------- */
+
+export const referral = {
+  eyebrow: "Introductions",
+  headline: "Introduce an investor.",
+  body: "Realokem operates an introduction programme for existing clients. Terms, eligibility and any payable rate are set out in the programme agreement before you take part.",
+  /** Commercial terms of the programme — Realokem's to confirm. */
+  rate: null as Placeholder<string>,
+  steps: [
+    "Request your introduction link from the dashboard",
+    "Your introduction registers and completes verification",
+    "Any entitlement is credited under the programme terms",
+  ],
+  note: "No payment is made for introductions that do not complete verification. The programme is not an offer of investment advice.",
 } as const;

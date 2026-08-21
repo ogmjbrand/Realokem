@@ -1,5 +1,12 @@
 # Placeholders — what Realokem still needs to supply
 
+## 0a. Funding & introductions
+
+`src/content/deals.ts` → `funding.processing` and `referral.rate` are `null`
+and render as marked slots. Both are commercial terms only Realokem can set:
+the processing window for funding and withdrawals, and the rate and eligibility
+of the introduction programme.
+
 ## 0. BLOCKING — figures and assets in the new investment content
 
 `src/content/deals.ts` carries the numbers from the brief: ₦48.2B capital

@@ -176,7 +176,7 @@ function ReturnCurve({ id, deal }: { id: string; deal: Deal }) {
   return (
     <div id={id} className="mt-6 border-t border-paper-50/12 pt-6">
       <p className="label-caps text-ink-350">
-        Projected investor return &middot; per ₦1 committed
+        Projected investor return &middot; per $1 committed
       </p>
       <div className="mt-5 flex h-32 items-end gap-2 sm:gap-3">
         {deal.curve.map((v, i) => (

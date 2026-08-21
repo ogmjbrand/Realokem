@@ -32,6 +32,7 @@ export const primaryNav = [
   { label: "Opportunities", href: "/#opportunities" },
   { label: "Model returns", href: "/#model" },
   { label: "How it works", href: "/#how-it-works" },
+  { label: "Plans", href: "/#plans" },
   { label: "Trust", href: "/#trust" },
   { label: "About", href: "/#about" },
   { label: "FAQ", href: "/#faq" },
