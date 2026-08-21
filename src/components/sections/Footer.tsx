@@ -102,7 +102,7 @@ export function Footer() {
                     <li key={link.href + link.label}>
                       <Link
                         href={link.href}
-                        className="inline-flex min-h-9 items-center rounded-xs text-sm text-ink-350 transition-colors hover:text-paper-50"
+                        className="inline-flex min-h-11 items-center rounded-xs text-sm text-ink-350 transition-colors hover:text-paper-50"
                       >
                         {link.label}
                       </Link>
@@ -124,7 +124,7 @@ export function Footer() {
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-9 items-center rounded-xs text-sm text-ink-350 transition-colors hover:text-paper-50"
+                      className="inline-flex min-h-11 items-center rounded-xs text-sm text-ink-350 transition-colors hover:text-paper-50"
                     >
                       {s.label}
                     </a>

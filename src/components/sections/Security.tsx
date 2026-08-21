@@ -61,7 +61,7 @@ export function Security() {
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className="inline-flex min-h-9 items-center gap-2 text-sm text-ink-200 underline-offset-4 transition-colors hover:text-paper-50 hover:underline"
+                      className="inline-flex min-h-11 items-center gap-2 text-sm text-ink-200 underline-offset-4 transition-colors hover:text-paper-50 hover:underline"
                     >
                       {l.label}
                       <span aria-hidden="true" className="text-ink-350">
@@ -80,7 +80,7 @@ export function Security() {
                 as="li"
                 key={t.title}
                 delay={i % 2}
-                className="bg-ink-950 p-6"
+                className="bg-ink-950 p-5 sm:p-6"
               >
                 <ShieldGlyph />
                 <h3 className="mt-4 text-[0.9375rem] font-medium text-paper-50">

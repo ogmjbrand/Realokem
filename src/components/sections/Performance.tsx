@@ -38,12 +38,12 @@ export function Performance() {
           className="max-w-3xl"
         />
 
-        <div className="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-12">
+        <div className="mt-10 grid gap-4 sm:gap-6 lg:mt-16 lg:grid-cols-12">
           {/* Allocation */}
           <Reveal className="min-w-0 lg:col-span-4">
             <Panel title="Asset allocation" caption="Sample portfolio">
-              <div className="flex items-center gap-6">
-                <div className="h-28 w-28 shrink-0 text-ink-900 sm:h-32 sm:w-32">
+              <div className="flex flex-col gap-5 min-[400px]:flex-row min-[400px]:items-center min-[400px]:gap-6">
+                <div className="h-24 w-24 shrink-0 text-ink-900 min-[400px]:h-28 min-[400px]:w-28 sm:h-32 sm:w-32">
                   <AllocationRing segments={demoAllocation} />
                 </div>
                 <ul className="min-w-0 flex-1 space-y-2 text-[0.8125rem]">
@@ -105,7 +105,43 @@ export function Performance() {
           {/* Positions table */}
           <Reveal delay={1} className="min-w-0 lg:col-span-8">
             <Panel title="Positions by market" caption="Sample portfolio">
-              <div className="scroll-x-contained -mx-5 px-5 sm:mx-0 sm:px-0">
+              {/* Phones read this as rows; the table is mounted only at
+                  widths where every column is legible without dragging. */}
+              <ul className="space-y-4 sm:hidden">
+                {demoPositions.map((p) => (
+                  <li
+                    key={p.market}
+                    className="flex items-center justify-between gap-4 border-b border-ink-900/8 pb-4 last:border-0 last:pb-0"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-[0.9375rem] font-medium text-ink-900">
+                        {p.market}
+                      </p>
+                      <p className="mt-0.5 text-[0.75rem] text-ink-400">
+                        {p.plan} plan
+                      </p>
+                    </div>
+                    <div className="shrink-0 text-right">
+                      <p data-numeric className="text-[0.9375rem] text-ink-900">
+                        {formatCurrency(p.value)}
+                      </p>
+                      <p
+                        data-numeric
+                        className={cx(
+                          "mt-0.5 text-[0.75rem]",
+                          p.changePct >= 0
+                            ? "text-[color:var(--color-signal-up-ink)]"
+                            : "text-[color:var(--color-signal-down-ink)]",
+                        )}
+                      >
+                        {formatSignedPct(p.changePct)} &middot; 90D
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="hidden sm:block">
                 <table className="w-full min-w-[30rem] border-collapse text-left">
                   <caption className="sr-only">
                     Sample positions by market, with value and period change
@@ -211,7 +247,7 @@ function Panel({
   children: React.ReactNode;
 }) {
   return (
-    <section className="flex h-full flex-col rounded-lg border border-ink-900/12 bg-paper-50 p-5 sm:p-6">
+    <section className="flex h-full flex-col rounded-lg border border-ink-900/12 bg-paper-50 p-4 sm:p-6">
       <header className="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h3 className="text-sm font-medium text-ink-900">{title}</h3>
         <p className="text-[0.6875rem] text-ink-400">{caption}</p>

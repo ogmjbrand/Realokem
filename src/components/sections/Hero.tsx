@@ -8,7 +8,7 @@ import { PerformanceChart } from "@/components/ui/charts";
 import { hero } from "@/content/site";
 import { DEMO_LABEL, demoPortfolioSeries, demoTicker } from "@/content/demo";
 import { EASE_OUT } from "@/lib/motion";
-import { formatSignedPct } from "@/lib/utils";
+import { cx, formatSignedPct } from "@/lib/utils";
 
 const series = demoPortfolioSeries.map((d) => d.value);
 
@@ -185,31 +185,43 @@ function HeroPanel() {
         </p>
       </div>
 
-      {/* Market strip — scrolls inside itself on small screens, never the page. */}
-      <div className="scroll-x-contained no-scrollbar mt-3 flex gap-2 rounded-md border border-paper-50/10 bg-ink-900/60 p-2 backdrop-blur-sm">
-        {demoTicker.map((t) => (
-          <div
-            key={t.symbol}
-            className="flex shrink-0 items-baseline gap-2 rounded-xs px-3 py-2"
-          >
-            <span className="text-[0.6875rem] uppercase tracking-[0.08em] text-ink-350">
-              {t.symbol}
-            </span>
-            <span data-numeric className="text-xs text-paper-50">
-              {t.value}
-            </span>
-            <span
-              data-numeric
-              className={
-                t.change >= 0
-                  ? "text-[0.6875rem] text-teal-300"
-                  : "text-[0.6875rem] text-[color:var(--color-signal-down)]"
-              }
-            >
-              {formatSignedPct(t.change)}
-            </span>
-          </div>
-        ))}
+      {/* Market strip: full-bleed and self-scrolling, so it reads as a live
+          tape rather than a card that happens to be cut off at the edge. */}
+      <div className="relative mt-3 overflow-hidden rounded-md border border-paper-50/10 bg-ink-900/60 py-2.5 backdrop-blur-sm">
+        <div
+          className={cx(
+            "flex w-max gap-6 px-4",
+            "motion-safe:animate-[ticker_38s_linear_infinite]",
+          )}
+        >
+          {[0, 1].map((pass) => (
+            <div key={pass} aria-hidden={pass === 1} className="flex gap-6">
+              {demoTicker.map((t) => (
+                <div key={`${pass}-${t.symbol}`} className="flex shrink-0 items-baseline gap-2">
+                  <span className="text-[0.6875rem] uppercase tracking-[0.08em] text-ink-350">
+                    {t.symbol}
+                  </span>
+                  <span data-numeric className="text-xs text-paper-50">
+                    {t.value}
+                  </span>
+                  <span
+                    data-numeric
+                    className={
+                      t.change >= 0
+                        ? "text-[0.6875rem] text-teal-300"
+                        : "text-[0.6875rem] text-[color:var(--color-signal-down)]"
+                    }
+                  >
+                    {formatSignedPct(t.change)}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        {/* Edge fades so the tape dissolves instead of being chopped */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-ink-950 to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-ink-950 to-transparent" />
       </div>
     </div>
   );

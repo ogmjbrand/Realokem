@@ -95,7 +95,7 @@ export function SnapCarousel({
         ))}
       </ul>
 
-      <div className="mt-5 flex items-center justify-center gap-2.5">
+      <div className="mt-4 flex items-center justify-center">
         {children.map((_, i) => (
           <button
             key={i}
@@ -103,7 +103,7 @@ export function SnapCarousel({
             onClick={() => goTo(i)}
             aria-label={`Go to item ${i + 1} of ${children.length}`}
             aria-current={i === index ? "true" : undefined}
-            className="group inline-flex h-11 w-6 items-center justify-center"
+            className="group inline-flex h-11 w-11 items-center justify-center"
           >
             <span
               aria-hidden="true"

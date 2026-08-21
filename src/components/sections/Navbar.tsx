@@ -11,7 +11,8 @@ import {
 } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { LogoLink } from "@/components/brand/Logo";
-import { ButtonLink } from "@/components/ui/Button";
+import { ArrowGlyph, ButtonLink } from "@/components/ui/Button";
+import { BrandSeam } from "@/components/brand/BrandRule";
 import { primaryNav } from "@/content/site";
 import { cx } from "@/lib/utils";
 
@@ -30,8 +31,6 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const close = useCallback(() => setOpen(false), []);
 
   /* Any link activated inside the drawer dismisses it, so navigating to a
      section on the current page does not leave the panel covering it. */
@@ -60,6 +59,7 @@ export function Navbar() {
   const onHome = pathname === "/";
 
   return (
+    <>
     <header
       className={cx(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300",
@@ -131,48 +131,74 @@ export function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile drawer */}
+    </header>
+      {/* Mobile navigation.
+          A full-height sheet, not a dropdown: the links get real weight, the
+          brand rule and tagline travel with them, and the primary action sits
+          at the thumb rather than at the top of a list. */}
       <AnimatePresence>
         {open ? (
           <motion.div
             id="mobile-nav"
             ref={panelRef}
-            initial={reduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
-            animate={reduced ? { opacity: 1 } : { opacity: 1, height: "auto" }}
-            exit={reduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
-            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            initial={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={closeOnLink}
-            className="overflow-hidden border-t border-paper-50/10 bg-ink-950/95 backdrop-blur-md lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col overflow-y-auto bg-ink-950 lg:hidden"
           >
-            <div className="container-page py-5">
+            <BrandSeam />
+
+            <nav aria-label="Mobile" className="container-page flex-1 pt-2">
               <ul className="flex flex-col">
-                {primaryNav.map((item) => (
-                  <li key={item.href} className="border-b border-paper-50/8 last:border-0">
+                {primaryNav.map((item, i) => (
+                  <motion.li
+                    key={item.href}
+                    initial={reduced ? false : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.3,
+                      delay: reduced ? 0 : 0.04 + i * 0.035,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="border-b border-paper-50/8"
+                  >
                     <Link
                       href={item.href}
-                      onClick={close}
-                      className="flex min-h-13 items-center justify-between text-[0.9375rem] text-paper-50"
+                      className="flex min-h-15 items-baseline gap-4 py-1 text-2xl text-paper-50"
                     >
-                      {item.label}
-                      <span aria-hidden="true" className="text-ink-350">
-                        &#8594;
+                      <span
+                        data-numeric
+                        aria-hidden="true"
+                        className="font-mono text-[0.6875rem] text-ink-350"
+                      >
+                        {String(i + 1).padStart(2, "0")}
                       </span>
+                      <span className="font-display">{item.label}</span>
                     </Link>
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
-              <div className="mt-6 flex flex-col gap-2.5">
+            </nav>
+
+            <div className="container-page sticky bottom-0 bg-ink-950 pb-8 pt-5">
+              <div className="flex flex-col gap-2.5">
                 <ButtonLink href="/get-started" size="lg" className="w-full">
                   Get started
+                  <ArrowGlyph />
                 </ButtonLink>
                 <ButtonLink href="/login" variant="onDark" size="lg" className="w-full">
                   Login
                 </ButtonLink>
               </div>
+              <p className="mt-5 text-center text-[0.5625rem] uppercase leading-none tracking-[0.34em] text-gold-500">
+                Invest &middot; Grow &middot; Secure
+              </p>
             </div>
           </motion.div>
         ) : null}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

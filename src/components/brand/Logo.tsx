@@ -1,14 +1,14 @@
 import Link from "next/link";
+import { useId } from "react";
 import { cx } from "@/lib/utils";
 
 /**
  * REALOKEM identity.
  *
- * The mark is a chamfered aperture — a seal form, cut open at the top right —
- * with an ascending stroke passing through it. Security and growth in one
- * geometric figure, legible down to 20px. The wordmark is set in the UI
- * typeface at wide tracking so it reads as institutional rather than
- * decorative; the gold keyline is the only ornament.
+ * A stand-in built to the logo's visual language, not the logo file: an RK
+ * monogram banded near-black → teal → orange → gold with a gold keyline, sat
+ * under the orbit arc. Replace with the supplied artwork when it is
+ * available — see PLACEHOLDERS.md.
  */
 
 export function RealokemMark({
@@ -18,36 +18,60 @@ export function RealokemMark({
   className?: string;
   accent?: boolean;
 }) {
+  const uid = useId().replace(/:/g, "");
   return (
     <svg
-      viewBox="0 0 32 32"
+      viewBox="0 0 44 34"
       fill="none"
       aria-hidden="true"
       className={cx("shrink-0", className)}
     >
-      {/* Seal: square with the top-right corner cut away. */}
-      <path
-        d="M2.75 2.75h17.1L29.25 12.15v17.1H2.75V2.75Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="miter"
-        opacity="0.55"
-      />
-      {/* The cut edge, drawn heavier — the aperture. */}
-      <path
-        d="M19.85 2.75 29.25 12.15"
-        stroke={accent ? "var(--color-gold-400)" : "currentColor"}
-        strokeWidth="1.6"
-      />
-      {/* Ascending stroke. */}
-      <path
-        d="M8 22.5l5.6-5.9 4 4.05L24.4 12"
-        stroke="currentColor"
-        strokeWidth="2.1"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
-      <circle cx="24.4" cy="12" r="1.85" fill="currentColor" />
+      <defs>
+        {/* The mark's banding: near-black into teal, orange, gold, with hard
+            stops so the colours read as layers rather than a blend. */}
+        <linearGradient id={`rk-${uid}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="var(--color-ink-900)" />
+          <stop offset="34%" stopColor="var(--color-ink-900)" />
+          <stop offset="34%" stopColor="var(--color-teal-600)" />
+          <stop offset="58%" stopColor="var(--color-teal-600)" />
+          <stop offset="58%" stopColor="var(--color-orange-500)" />
+          <stop offset="78%" stopColor="var(--color-orange-500)" />
+          <stop offset="78%" stopColor="var(--color-gold-400)" />
+          <stop offset="100%" stopColor="var(--color-gold-400)" />
+        </linearGradient>
+        <linearGradient id={`rk-ring-${uid}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="var(--color-gold-500)" />
+          <stop offset="50%" stopColor="var(--color-gold-200)" />
+          <stop offset="100%" stopColor="var(--color-gold-500)" />
+        </linearGradient>
+      </defs>
+
+      {/* The orbit arc that sits behind the monogram in the logo. */}
+      {accent ? (
+        <path
+          d="M6 15.5A16 12 0 0 1 38 15.5"
+          stroke={`url(#rk-ring-${uid})`}
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          fill="none"
+        />
+      ) : null}
+
+      <text
+        x="22"
+        y="31"
+        textAnchor="middle"
+        fontFamily="var(--font-inter), system-ui, sans-serif"
+        fontSize="27"
+        fontWeight="800"
+        letterSpacing="-1.4"
+        fill={`url(#rk-${uid})`}
+        stroke="var(--color-gold-500)"
+        strokeWidth="0.7"
+        paintOrder="stroke"
+      >
+        RK
+      </text>
     </svg>
   );
 }

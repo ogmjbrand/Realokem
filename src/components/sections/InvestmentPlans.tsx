@@ -23,7 +23,7 @@ export function InvestmentPlans() {
           className="max-w-3xl"
         />
 
-        <div className="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-3 lg:gap-6">
+        <div className="mt-10 grid gap-4 sm:gap-6 lg:mt-16 lg:grid-cols-3">
           {plans.map((plan, i) => (
             <Reveal key={plan.id} delay={i}>
               <PlanCard plan={plan} />
@@ -58,7 +58,7 @@ function PlanCard({ plan }: { plan: Plan }) {
   return (
     <article
       className={cx(
-        "relative isolate flex h-full flex-col overflow-hidden rounded-lg border p-6 sm:p-8",
+        "relative isolate flex h-full flex-col overflow-hidden rounded-lg border p-5 sm:p-8",
         featured
           ? "border-ink-900 bg-ink-950 text-paper-50 shadow-[0_24px_60px_-32px_rgba(7,10,9,0.75)]"
           : "border-ink-900/12 bg-paper-50",
@@ -100,7 +100,7 @@ function PlanCard({ plan }: { plan: Plan }) {
       {/* Headline commercial figure */}
       <div
         className={cx(
-          "mt-7 border-t pt-6",
+          "mt-6 border-t pt-5 sm:mt-7 sm:pt-6",
           featured ? "border-paper-50/12" : "border-ink-900/10",
         )}
       >
@@ -133,10 +133,12 @@ function PlanCard({ plan }: { plan: Plan }) {
       </div>
 
       {/* Term table */}
+      {/* Two compact columns on a phone, one ruled list once there is width
+          for the label and value to sit on the same line comfortably. */}
       <dl
         className={cx(
-          "mt-6 divide-y text-sm",
-          featured ? "divide-paper-50/10" : "divide-ink-900/10",
+          "mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:mt-6 sm:grid-cols-1 sm:gap-0 sm:divide-y",
+          featured ? "sm:divide-paper-50/10" : "sm:divide-ink-900/10",
         )}
       >
         <TermRow label="Maximum" value={plan.maximum} featured={featured} />
@@ -151,7 +153,7 @@ function PlanCard({ plan }: { plan: Plan }) {
 
       <ul
         className={cx(
-          "mt-6 flex-1 space-y-2.5 border-t pt-6 text-sm",
+          "mt-5 flex-1 space-y-2.5 border-t pt-5 text-sm sm:mt-6 sm:pt-6",
           featured ? "border-paper-50/12" : "border-ink-900/10",
         )}
       >
@@ -193,11 +195,21 @@ function TermRow({
   featured: boolean;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 py-3">
-      <dt className={featured ? "text-ink-350" : "text-ink-500"}>{label}</dt>
+    <div className="sm:flex sm:items-center sm:justify-between sm:gap-4 sm:py-3">
+      <dt
+        className={cx(
+          "text-[0.75rem] sm:text-sm",
+          featured ? "text-ink-350" : "text-ink-500",
+        )}
+      >
+        {label}
+      </dt>
       <dd
         data-numeric
-        className={cx("text-right", featured ? "text-paper-50" : "text-ink-900")}
+        className={cx(
+          "mt-1 sm:mt-0 sm:text-right",
+          featured ? "text-paper-50" : "text-ink-900",
+        )}
       >
         {value ?? (
           <span

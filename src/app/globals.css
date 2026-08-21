@@ -69,18 +69,22 @@
   --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
 
-  /* Fluid display scale — mobile-first, never overflows 320px */
-  --text-display-1: clamp(2.375rem, 1.55rem + 4.1vw, 5.25rem);
-  --text-display-1--line-height: 1.02;
-  --text-display-1--letter-spacing: -0.026em;
-  --text-display-2: clamp(1.875rem, 1.32rem + 2.75vw, 3.75rem);
-  --text-display-2--line-height: 1.06;
-  --text-display-2--letter-spacing: -0.022em;
-  --text-display-3: clamp(1.5rem, 1.2rem + 1.5vw, 2.375rem);
-  --text-display-3--line-height: 1.14;
-  --text-display-3--letter-spacing: -0.018em;
-  --text-lead: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
-  --text-lead--line-height: 1.62;
+  /* Type scale, written mobile-first.
+     Each step starts at the value the phone should get, then grows. The
+     minimum is the design, not a floor the desktop size was shrunk into —
+     line-heights loosen at the small end because tight leading that reads
+     as confident at 84px reads as cramped at 34px. */
+  --text-display-1: clamp(2.125rem, 1.62rem + 2.5vw, 5.25rem);
+  --text-display-1--line-height: 1.08;
+  --text-display-1--letter-spacing: -0.02em;
+  --text-display-2: clamp(1.75rem, 1.42rem + 1.65vw, 3.5rem);
+  --text-display-2--line-height: 1.12;
+  --text-display-2--letter-spacing: -0.018em;
+  --text-display-3: clamp(1.375rem, 1.2rem + 0.9vw, 2.25rem);
+  --text-display-3--line-height: 1.2;
+  --text-display-3--letter-spacing: -0.014em;
+  --text-lead: clamp(1rem, 0.96rem + 0.2vw, 1.1875rem);
+  --text-lead--line-height: 1.6;
 
   /* --- Geometry: crisp, near-square. No pill cards. --------------------- */
   --radius-xs: 2px;
@@ -99,6 +103,17 @@
    ========================================================================== */
 
 @layer base {
+  /* Display leading tightens as the viewport grows, so the same token reads
+     correctly at 34px and at 84px. */
+  @media (width >= 48rem) {
+    :root {
+      --text-display-1--line-height: 1.02;
+      --text-display-1--letter-spacing: -0.026em;
+      --text-display-2--line-height: 1.06;
+      --text-display-3--line-height: 1.14;
+    }
+  }
+
   * {
     border-color: currentColor;
   }
@@ -162,6 +177,17 @@
   }
 }
 
+@keyframes ticker {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    /* Two identical passes are rendered, so travelling exactly half the
+       track returns to the starting frame and the loop is seamless. */
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 /* ==========================================================================
    Utilities
    ========================================================================== */
@@ -185,11 +211,27 @@
 
 /* Section rhythm — consistent vertical cadence across the whole site. */
 @utility section-y {
-  padding-block: clamp(4rem, 3rem + 5vw, 8.5rem);
+  /* Mobile cadence first: enough air to separate fields, not so much that
+     the page becomes a scroll marathon. Grows from there. */
+  padding-block: 3.5rem;
+
+  @media (width >= 40rem) {
+    padding-block: 5rem;
+  }
+  @media (width >= 64rem) {
+    padding-block: clamp(6rem, 4rem + 5vw, 8.5rem);
+  }
 }
 
 @utility section-y-tight {
-  padding-block: clamp(3rem, 2.4rem + 3vw, 5.5rem);
+  padding-block: 2.5rem;
+
+  @media (width >= 40rem) {
+    padding-block: 3.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-block: clamp(4rem, 3rem + 3vw, 5.5rem);
+  }
 }
 
 /* Fine 1px rules that read as drafting lines rather than borders. */

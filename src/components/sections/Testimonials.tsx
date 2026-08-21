@@ -20,13 +20,13 @@ export function Testimonials() {
           className="max-w-3xl"
         />
 
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:mt-16 lg:grid-cols-3">
           {testimonials.map((t, i) => (
             <Reveal
               as="li"
               key={t.id}
               delay={i}
-              className="flex h-full flex-col rounded-lg border border-dashed border-ink-900/20 bg-paper-50 p-6 sm:p-7"
+              className="flex h-full flex-col rounded-lg border border-dashed border-ink-900/20 bg-paper-50 p-5 sm:p-7"
             >
               <div className="flex items-center justify-between gap-3">
                 <QuoteGlyph />

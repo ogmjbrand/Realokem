@@ -1,5 +1,6 @@
 import { SectionTexture } from "@/components/ui/SectionTexture";
 import { RealokemMark } from "@/components/brand/Logo";
+import { DashboardMobile } from "./DashboardMobile";
 import { AllocationRing, PerformanceChart } from "@/components/ui/charts";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/SectionHeading";
@@ -46,14 +47,19 @@ export function DashboardPreview() {
           </div>
           <Reveal delay={2}>
             <p className="max-w-[42ch] text-[0.9375rem] leading-relaxed text-ink-300">
-              Portfolio value, available balance, allocation and account
-              activity sit on one screen — the same view on a phone as on a
-              desk.
+              Value, allocation and activity in one place — composed for the
+              screen you are on.
             </p>
           </Reveal>
         </div>
 
-        <Reveal delay={2} className="mt-12 lg:mt-16">
+        {/* Two compositions, not one reflowed. The phone gets its own
+            hierarchy; the desktop mock only mounts where there is room for
+            it to be read rather than shrunk. */}
+        <Reveal delay={2} className="mt-10 lg:hidden">
+          <DashboardMobile />
+        </Reveal>
+        <Reveal delay={2} className="mt-12 hidden lg:mt-16 lg:block">
           <DashboardMock />
         </Reveal>
       </div>

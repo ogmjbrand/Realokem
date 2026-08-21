@@ -86,7 +86,7 @@ function OpportunityCard({
   return (
     <article
       className={cx(
-        "group relative flex h-full flex-col bg-paper-50 p-6 transition-colors duration-300 hover:bg-white sm:p-7",
+        "group relative flex h-full flex-col bg-paper-50 p-5 transition-colors duration-300 hover:bg-white sm:p-7",
         bordered && "rounded-lg border border-ink-900/12",
         wide && "lg:flex-row lg:items-center lg:gap-12",
       )}
@@ -146,7 +146,7 @@ function OpportunityCard({
           <span className="label-caps mr-2 text-ink-400">Context</span>
           {o.context}
         </p>
-        <div className="mt-4 flex items-center justify-between gap-4">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <span className="text-[0.75rem] text-ink-400">
             Horizon&nbsp;&middot;&nbsp;
             <span className="text-ink-700">{o.horizon}</span>
