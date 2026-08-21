@@ -75,7 +75,7 @@ function DashboardMock() {
       {/* Application chrome */}
       <div className="flex items-center justify-between gap-4 border-b border-paper-50/10 px-4 py-3.5 sm:px-6">
         <div className="flex items-center gap-2.5 text-paper-50">
-          <RealokemMark className="h-6 w-6" />
+          <RealokemMark className="h-6" />
           <span className="text-xs font-semibold uppercase tracking-[0.18em]">
             Realokem
           </span>

@@ -18,10 +18,10 @@ Also outstanding for this content:
   stock images from the Pinterest set — a smart-home composite is standing in
   for a Lekki waterfront development. Real photography or renders per asset
   are needed; this is the most visible content gap on the page.
-- **The logo file.** The site still uses a stand-in RK monogram built to the
-  logo's visual language. The supplied artwork has never reached the
-  filesystem — send it as PNG/SVG and it replaces the mark, favicon and OG
-  card.
+- **A vector logo.** The supplied artwork is a 1254px raster, now used for
+  the mark, the favicon and the sign-in field. A vector (SVG/AI) would render
+  sharper at every size and cut ~170KB from the mark. Worth requesting from
+  whoever produced the logo.
 
 
 This site was built under a strict rule: **nothing that only Realokem can verify

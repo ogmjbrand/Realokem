@@ -8,21 +8,22 @@
    ========================================================================== */
 
 @theme {
-  /* --- Ink: the mark sits on near-black, so the site ground does too --- */
-  --color-ink-950: #070809;
-  --color-ink-900: #0c0e0f;
-  --color-ink-850: #111415;
-  --color-ink-800: #16191b;
-  --color-ink-700: #1f2426;
-  --color-ink-600: #2b3133;
-  --color-ink-500: #3a4143;
+  /* --- Sampled from the supplied logo file, not estimated by eye.
+     ground #080808 · teal #14635d · orange #f96505 · gold #eabc44 ------- */
+  --color-ink-950: #080808;
+  --color-ink-900: #0d0e0e;
+  --color-ink-850: #121414;
+  --color-ink-800: #171a1a;
+  --color-ink-700: #202424;
+  --color-ink-600: #2c3131;
+  --color-ink-500: #3b4141;
   /* Two muted greys, because one value cannot clear 4.5:1 against both
      near-black and near-white. `ink-400` is for light grounds, `ink-350`
      for dark ones. Using the wrong one fails contrast — check the ground. */
-  --color-ink-400: #545e61;
-  --color-ink-350: #7c888b;
-  --color-ink-300: #a0aaac;
-  --color-ink-200: #c7cfd0;
+  --color-ink-400: #565e5e;
+  --color-ink-350: #7d8888;
+  --color-ink-300: #a1aaaa;
+  --color-ink-200: #c7cfcf;
 
   /* --- Paper: warm off-white, never pure #fff --------------------------- */
   --color-paper-50: #fafaf8;
@@ -32,34 +33,34 @@
   --color-paper-400: #b5b7b2;
 
   /* --- Teal: the jewel green bands of the monogram --------------------- */
-  --color-teal-50: #e9f3f1;
-  --color-teal-100: #cbe5e0;
-  --color-teal-200: #9ccfc6;
-  --color-teal-300: #63b3a6;
-  --color-teal-400: #2e9484;
-  --color-teal-500: #12796c;
-  --color-teal-600: #0f6156;
-  --color-teal-700: #0c4b43;
-  --color-teal-800: #0a3a34;
-  --color-teal-900: #072826;
+  --color-teal-50: #e8f2f0;
+  --color-teal-100: #c9e2de;
+  --color-teal-200: #95c8c1;
+  --color-teal-300: #5aaba1;
+  --color-teal-400: #238d80;
+  --color-teal-500: #14635d;
+  --color-teal-600: #11524d;
+  --color-teal-700: #0d403c;
+  --color-teal-800: #0a322f;
+  --color-teal-900: #072220;
 
   /* --- Orange: the mid band ------------------------------------------- */
-  --color-orange-400: #f79a4a;
-  --color-orange-500: #f1801f;
-  --color-orange-600: #c96716;
-  --color-orange-700: #954d11;
+  --color-orange-400: #fb8a3c;
+  --color-orange-500: #f96505;
+  --color-orange-600: #cf5304;
+  --color-orange-700: #8f3a03;
 
   /* --- Gold: metallic, and the wordmark itself. A primary, not a trim. -- */
-  --color-gold-200: #f7e3ae;
-  --color-gold-300: #f0ce84;
-  --color-gold-400: #e9b44c;
-  --color-gold-500: #d4a017;
-  --color-gold-600: #a87c12;
-  --color-gold-700: #7a5a0d;
+  --color-gold-200: #f7e6b4;
+  --color-gold-300: #f2d485;
+  --color-gold-400: #eabc44;
+  --color-gold-500: #cc8b2b;
+  --color-gold-600: #a06c1f;
+  --color-gold-700: #754e14;
 
   /* --- Signal colours (data only) --------------------------------------- */
-  --color-signal-up: #2e9484;
-  --color-signal-up-ink: #0f6156;
+  --color-signal-up: #238d80;
+  --color-signal-up-ink: #11524d;
   --color-signal-down: #e0705a;
   --color-signal-down-ink: #a8443a;
 

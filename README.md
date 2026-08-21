@@ -81,10 +81,14 @@ one ink scale, one paper scale, one emerald, one brass accent.
   Orange is the third band, used in the brand rule and market accents.
   Keeping those roles apart is what stops a multi-accent palette reading as
   accidental.
-- **The wordmark is metallic**, as it is in the logo: a gold gradient clipped
-  to the glyphs, with `text-gold-400` as the fallback where background-clip
-  is unsupported. The lockup carries the logo's "Invest · Grow · Secure"
-  line in the footer.
+- **The palette is sampled from the logo file**, not estimated: ground
+  `#080808`, teal `#14635d`, orange `#f96505`, gold `#eabc44` / `#cc8b2b`.
+  All 40 text pairs validate against those values.
+- **The mark is the real artwork** with its neutral black ground keyed to
+  alpha, so it sits on any dark field without a visible plate. The keying
+  tests luminance *and* saturation, because the monogram's own navy segments
+  are dark but coloured and must survive. The wordmark beside it stays as
+  type so it holds up at every size and carries the tagline.
 - **Brand device** — `BrandRule` / `BrandSeam` reduce the mark's four-band
   banding to a rule. It sits under every section eyebrow and along the seams
   between fields, so the page keeps referring to the logo without repeating
