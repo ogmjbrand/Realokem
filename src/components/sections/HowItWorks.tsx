@@ -73,7 +73,7 @@ export function HowItWorks() {
                 />
 
                 <div className="relative">
-                  <p className="label-caps text-emerald-300">
+                  <p className="label-caps text-teal-300">
                     Step {current.index} of{" "}
                     {String(steps.length).padStart(2, "0")}
                   </p>
@@ -125,7 +125,7 @@ export function HowItWorks() {
                       className="h-px w-full overflow-hidden bg-paper-50/15"
                     >
                       <motion.div
-                        className="h-full bg-emerald-300"
+                        className="h-full bg-teal-300"
                         animate={{ width: `${progress}%` }}
                         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                       />
@@ -137,7 +137,7 @@ export function HowItWorks() {
                           aria-hidden="true"
                           className={cx(
                             "font-mono text-[0.6875rem] transition-colors duration-300",
-                            i === active ? "text-emerald-300" : "text-ink-400",
+                            i === active ? "text-teal-300" : "text-ink-350",
                           )}
                         >
                           {s.index}
@@ -175,14 +175,14 @@ export function HowItWorks() {
                   aria-hidden="true"
                   className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full border border-ink-900/15 bg-paper-50 lg:hidden"
                 >
-                  <span className="h-2 w-2 rounded-full bg-emerald-600" />
+                  <span className="h-2 w-2 rounded-full bg-teal-600" />
                 </span>
 
                 <span
                   data-numeric
                   className={cx(
                     "label-caps transition-colors duration-300",
-                    i === active ? "text-emerald-700" : "text-ink-400",
+                    i === active ? "text-teal-700" : "text-ink-400",
                   )}
                   aria-hidden="true"
                 >

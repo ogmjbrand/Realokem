@@ -73,7 +73,7 @@ export function FAQ() {
                           className={cx(
                             "relative mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors duration-200",
                             isOpen
-                              ? "border-emerald-600 bg-emerald-600 text-paper-50"
+                              ? "border-teal-600 bg-teal-600 text-paper-50"
                               : "border-ink-900/20 text-ink-500 group-hover:border-ink-900/40",
                           )}
                         >

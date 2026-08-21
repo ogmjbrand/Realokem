@@ -104,7 +104,7 @@ export function PlaceholderNote({
         aria-hidden="true"
         className={cx(
           "mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full",
-          tone === "dark" ? "bg-brass-400" : "bg-brass-500",
+          tone === "dark" ? "bg-amber-400" : "bg-amber-500",
         )}
       />
       <span>{children}</span>

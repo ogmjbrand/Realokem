@@ -69,9 +69,9 @@ export function About() {
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute -left-6 top-2 h-px w-4 bg-emerald-600/50 sm:-left-8 sm:w-6"
+                    className="absolute -left-6 top-2 h-px w-4 bg-teal-600/50 sm:-left-8 sm:w-6"
                   />
-                  <span className="label-caps text-emerald-700">
+                  <span className="label-caps text-teal-700">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="mt-3 font-display text-2xl text-ink-900">

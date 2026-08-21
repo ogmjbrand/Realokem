@@ -29,7 +29,7 @@ export function LoginForm() {
           No account yet?{" "}
           <Link
             href="/get-started"
-            className="text-emerald-700 underline underline-offset-4"
+            className="text-teal-700 underline underline-offset-4"
           >
             Create one
           </Link>
@@ -66,13 +66,13 @@ export function LoginForm() {
               <input
                 type="checkbox"
                 name="remember"
-                className="h-4.5 w-4.5 rounded-xs border border-ink-900/30 accent-[color:var(--color-emerald-600)]"
+                className="h-4.5 w-4.5 rounded-xs border border-ink-900/30 accent-[color:var(--color-teal-600)]"
               />
               Keep me signed in
             </label>
             <Link
               href="/contact"
-              className="text-[0.8125rem] text-emerald-700 underline underline-offset-4"
+              className="text-[0.8125rem] text-teal-700 underline underline-offset-4"
             >
               Forgotten your password?
             </Link>

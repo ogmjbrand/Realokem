@@ -19,7 +19,7 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#070a09",
+          background: "#0c1a21",
           padding: "72px",
           fontFamily: "sans-serif",
         }}
@@ -29,30 +29,30 @@ export default function OpengraphImage() {
             display: "flex",
             alignItems: "center",
             gap: "18px",
-            color: "#fbfaf8",
+            color: "#fafaf8",
           }}
         >
           <svg width="44" height="44" viewBox="0 0 32 32" fill="none">
             <path
               d="M2.75 2.75h17.1L29.25 12.15v17.1H2.75V2.75Z"
-              stroke="#fbfaf8"
+              stroke="#fafaf8"
               strokeWidth="1.6"
               opacity="0.55"
             />
-            <path d="M19.85 2.75 29.25 12.15" stroke="#cdb177" strokeWidth="1.6" />
+            <path d="M19.85 2.75 29.25 12.15" stroke="#f3c24e" strokeWidth="1.6" />
             <path
               d="M8 22.5l5.6-5.9 4 4.05L24.4 12"
-              stroke="#fbfaf8"
+              stroke="#fafaf8"
               strokeWidth="2.1"
             />
-            <circle cx="24.4" cy="12" r="1.85" fill="#fbfaf8" />
+            <circle cx="24.4" cy="12" r="1.85" fill="#fafaf8" />
           </svg>
           <div
             style={{
               fontSize: 26,
               letterSpacing: "0.22em",
               fontWeight: 600,
-              color: "#fbfaf8",
+              color: "#fafaf8",
             }}
           >
             REALOKEM
@@ -64,7 +64,7 @@ export default function OpengraphImage() {
             style={{
               fontSize: 82,
               lineHeight: 1.05,
-              color: "#fbfaf8",
+              color: "#fafaf8",
               letterSpacing: "-0.03em",
               maxWidth: 900,
             }}
@@ -76,7 +76,7 @@ export default function OpengraphImage() {
               marginTop: 28,
               fontSize: 30,
               lineHeight: 1.45,
-              color: "#98a29d",
+              color: "#9fb4b9",
               maxWidth: 820,
             }}
           >
@@ -93,7 +93,7 @@ export default function OpengraphImage() {
             borderTop: "1px solid rgba(251,250,248,0.14)",
             paddingTop: 28,
             fontSize: 22,
-            color: "#6b7873",
+            color: "#7d969d",
           }}
         >
           <div>realokem.com</div>

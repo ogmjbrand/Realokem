@@ -72,7 +72,7 @@ export default function AboutPage() {
             <div className="lg:col-span-4 lg:col-start-9">
               <Reveal>
                 <div className="rounded-lg border border-ink-900/12 bg-paper-100 p-6">
-                  <h3 className="label-caps text-emerald-700">Company details</h3>
+                  <h3 className="label-caps text-teal-700">Company details</h3>
                   <dl className="mt-5 space-y-4 text-sm">
                     <div>
                       <dt className="text-ink-400">Registered entity</dt>

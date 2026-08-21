@@ -4,62 +4,60 @@
    REALOKEM DESIGN SYSTEM
    Institutional finance restraint + modern product craft.
    Tokens are intentionally narrow: one ink scale, one paper scale,
-   one emerald scale, one brass accent. Nothing else.
+   one teal scale, one amber accent. Nothing else.
    ========================================================================== */
 
 @theme {
-  /* --- Ink: near-black charcoal, faint cool-green undertone ------------- */
-  --color-ink-950: #070a09;
-  --color-ink-900: #0c100e;
-  --color-ink-850: #111614;
-  --color-ink-800: #171e1b;
-  --color-ink-700: #212926;
-  --color-ink-600: #2e3835;
-  --color-ink-500: #3d4844;
+  /* --- Ink: deep charcoal-teal, read off the dark bands of the mark ---- */
+  --color-ink-950: #0c1a21;
+  --color-ink-900: #11242c;
+  --color-ink-850: #162c35;
+  --color-ink-800: #1c353f;
+  --color-ink-700: #26424c;
+  --color-ink-600: #33525c;
+  --color-ink-500: #3f606a;
   /* Two muted greys, because one value cannot clear 4.5:1 against both
      near-black and near-white. `ink-400` is for light grounds, `ink-350`
      for dark ones. Using the wrong one fails contrast — check the ground. */
-  --color-ink-400: #636f6c;
-  --color-ink-350: #7d8a85;
-  --color-ink-300: #98a29d;
-  --color-ink-200: #c2c9c5;
+  --color-ink-400: #566f78;
+  --color-ink-350: #7d969d;
+  --color-ink-300: #9fb4b9;
+  --color-ink-200: #c6d3d6;
 
   /* --- Paper: warm off-white, never pure #fff --------------------------- */
-  --color-paper-50: #fbfaf8;
-  --color-paper-100: #f4f3ef;
-  --color-paper-200: #e9e8e2;
-  --color-paper-300: #d8d7d0;
-  --color-paper-400: #b6b6ae;
+  --color-paper-50: #fafaf8;
+  --color-paper-100: #f2f2ef;
+  --color-paper-200: #e6e7e3;
+  --color-paper-300: #d5d6d1;
+  --color-paper-400: #b5b7b2;
 
-  /* --- Emerald: the single brand chroma --------------------------------- */
-  --color-emerald-50: #edf6f1;
-  --color-emerald-100: #d4e8dd;
-  --color-emerald-200: #a9d2bc;
-  --color-emerald-300: #74b497;
-  --color-emerald-400: #43956f;
-  --color-emerald-500: #2a7c58;
-  --color-emerald-600: #1e6446;
-  --color-emerald-700: #174e37;
-  --color-emerald-800: #123b2a;
-  --color-emerald-900: #0d2a1e;
-  --color-emerald-950: #071a12;
+  /* --- Teal: the primary brand chroma, from the mark's mid band --------- */
+  --color-teal-50: #edf4f2;
+  --color-teal-100: #d2e4e0;
+  --color-teal-200: #a7cac3;
+  --color-teal-300: #74aaa0;
+  --color-teal-400: #4a8b7f;
+  --color-teal-500: #3a6e64;
+  --color-teal-600: #2f5b53;
+  --color-teal-700: #254842;
+  --color-teal-800: #1c3833;
+  --color-teal-900: #142825;
 
-  /* --- Brass: metallic accent, used sparingly --------------------------- */
-  --color-brass-200: #ece0c2;
-  --color-brass-300: #ddc79a;
-  --color-brass-400: #cdb177;
-  --color-brass-500: #b79355;
-  --color-brass-600: #94743f;
-  /* Dark enough for small text on paper. */
-  --color-brass-700: #6f5729;
+  /* --- Amber: the orange and gold bands. Secondary, used sparingly. ----- */
+  --color-amber-200: #f8e0a6;
+  --color-amber-300: #f5d07a;
+  --color-amber-400: #f3c24e;
+  --color-amber-500: #e4872c;
+  /* Darker sibling for amber used as a graphic or text on paper. */
+  --color-amber-550: #c2661a;
+  --color-amber-600: #c46f1f;
+  --color-amber-700: #8f5416;
 
   /* --- Signal colours (data only) --------------------------------------- */
-  --color-signal-up: #3f9d74;
-  /* Darker sibling for the same signal as text on light grounds. */
-  --color-signal-up-ink: #2a7c58;
-  --color-signal-down: #b4614f;
-  /* Darker sibling for the same signal on light grounds. */
-  --color-signal-down-ink: #9e4f3e;
+  --color-signal-up: #4a8b7f;
+  --color-signal-up-ink: #2f5b53;
+  --color-signal-down: #d0715c;
+  --color-signal-down-ink: #a8443a;
 
   /* --- Type ------------------------------------------------------------- */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
@@ -136,13 +134,13 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-emerald-400);
+    outline: 2px solid var(--color-teal-400);
     outline-offset: 2px;
     border-radius: 2px;
   }
 
   ::selection {
-    background-color: var(--color-emerald-200);
+    background-color: var(--color-teal-200);
     color: var(--color-ink-950);
   }
 

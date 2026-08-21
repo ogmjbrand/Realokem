@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowGlyph, ButtonLink } from "@/components/ui/Button";
+import { BrandRule } from "@/components/brand/BrandRule";
 import { BackgroundVideo } from "@/components/ui/BackgroundVideo";
 import { PerformanceChart } from "@/components/ui/charts";
 import { hero } from "@/content/site";
@@ -29,7 +30,7 @@ export function Hero() {
       className="relative isolate overflow-hidden bg-ink-950 text-paper-50"
     >
       {/* Field, back to front: footage, scrims that protect the headline,
-          the engineering grid, one low emerald wash, a hairline horizon.
+          the engineering grid, one low teal wash, a hairline horizon.
           The scrims are not decoration — the footage has bright highlights
           and white text has to clear 4.5:1 over every frame of it. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
@@ -46,7 +47,7 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/72 to-ink-950/28 lg:via-ink-950/62 lg:to-ink-950/12" />
 
         <div className="grid-field absolute inset-0 opacity-70" />
-        <div className="absolute left-1/2 top-[-18%] h-[46rem] w-[46rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,var(--color-emerald-700)_0%,transparent_62%)] opacity-30 blur-[60px] lg:left-[68%] lg:w-[58rem]" />
+        <div className="absolute left-1/2 top-[-18%] h-[46rem] w-[46rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,var(--color-teal-700)_0%,transparent_62%)] opacity-30 blur-[60px] lg:left-[68%] lg:w-[58rem]" />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-paper-50/14 to-transparent" />
       </div>
 
@@ -60,7 +61,7 @@ export function Hero() {
             >
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-emerald-300"
+                className="h-1.5 w-1.5 rounded-full bg-teal-300"
               />
               {hero.eyebrow}
             </motion.p>
@@ -70,11 +71,12 @@ export function Hero() {
               className="mt-7 font-display text-display-1 text-paper-50"
             >
               {hero.headlineLead}{" "}
-              <span className="relative whitespace-nowrap italic text-emerald-300">
+              <span className="relative whitespace-nowrap italic text-amber-400">
                 {hero.headlineAccent}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 -bottom-1 h-px bg-brass-400/50"
+                <BrandRule
+                  tone="dark"
+                  height="h-[3px]"
+                  className="absolute inset-x-0 -bottom-2 w-full"
                 />
               </span>{" "}
               {hero.headlineTail}
@@ -149,7 +151,7 @@ function HeroPanel() {
           </div>
           <span
             data-numeric
-            className="shrink-0 rounded-xs border border-emerald-400/30 bg-emerald-400/10 px-2 py-1 text-xs text-emerald-300"
+            className="shrink-0 rounded-xs border border-teal-400/30 bg-teal-400/10 px-2 py-1 text-xs text-teal-300"
           >
             {formatSignedPct(changePct)}
           </span>
@@ -200,7 +202,7 @@ function HeroPanel() {
               data-numeric
               className={
                 t.change >= 0
-                  ? "text-[0.6875rem] text-emerald-300"
+                  ? "text-[0.6875rem] text-teal-300"
                   : "text-[0.6875rem] text-[color:var(--color-signal-down)]"
               }
             >

@@ -33,7 +33,7 @@ export default function GetStartedPage() {
 
             <aside className="lg:col-span-4 lg:col-start-9">
               <Reveal>
-                <h2 className="label-caps text-emerald-700">What happens next</h2>
+                <h2 className="label-caps text-teal-700">What happens next</h2>
                 <ol className="mt-6 space-y-6">
                   {howItWorks.steps.map((step) => (
                     <li key={step.index} className="flex gap-4">

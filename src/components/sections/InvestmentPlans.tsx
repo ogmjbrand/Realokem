@@ -73,7 +73,7 @@ function PlanCard({ plan }: { plan: Plan }) {
       ) : null}
 
       {featured ? (
-        <span className="label-caps absolute -top-px right-6 rounded-b-xs bg-brass-400 px-2.5 py-1.5 text-ink-950">
+        <span className="label-caps absolute -top-px right-6 rounded-b-xs bg-amber-400 px-2.5 py-1.5 text-ink-950">
           Most complete structure
         </span>
       ) : null}
@@ -161,7 +161,7 @@ function PlanCard({ plan }: { plan: Plan }) {
               aria-hidden="true"
               className={cx(
                 "mt-[0.4rem] h-1 w-1 shrink-0 rounded-full",
-                featured ? "bg-emerald-300" : "bg-emerald-600",
+                featured ? "bg-teal-300" : "bg-teal-600",
               )}
             />
             <span className={featured ? "text-ink-200" : "text-ink-700"}>{c}</span>

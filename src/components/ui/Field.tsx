@@ -4,7 +4,7 @@ import { cx } from "@/lib/utils";
 const control =
   "w-full min-h-12 rounded-sm border bg-paper-50 px-3.5 py-3 text-[0.9375rem] text-ink-900 " +
   "placeholder:text-ink-400 transition-colors duration-200 " +
-  "focus:border-emerald-600 focus:outline-none focus-visible:outline-none " +
+  "focus:border-teal-600 focus:outline-none focus-visible:outline-none " +
   "aria-[invalid=true]:border-[color:var(--color-signal-down-ink)]";
 
 export function Field({

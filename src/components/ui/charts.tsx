@@ -31,13 +31,13 @@ function toPath(values: number[], width: number, height: number, pad = 8) {
 export function PerformanceChart({
   values,
   className,
-  tone = "emerald",
+  tone = "teal",
   showGrid = true,
   label,
 }: {
   values: number[];
   className?: string;
-  tone?: "emerald" | "brass";
+  tone?: "teal" | "amber";
   showGrid?: boolean;
   label: string;
 }) {
@@ -48,7 +48,7 @@ export function PerformanceChart({
   const line = toPath(values, W, H);
   const area = `${line} L${W},${H} L0,${H} Z`;
   const stroke =
-    tone === "emerald" ? "var(--color-emerald-400)" : "var(--color-brass-400)";
+    tone === "teal" ? "var(--color-teal-400)" : "var(--color-amber-400)";
 
   return (
     <div className={cx("relative w-full", className)}>
@@ -247,10 +247,10 @@ export function ActivityBars({
                 transition={{ duration: 0.5, delay: i * 0.035, ease: EASE_OUT }}
               >
                 <div
-                  className="w-full shrink-0 bg-emerald-300/85"
+                  className="w-full shrink-0 bg-teal-300/85"
                   style={{ height: `${growthShare}%` }}
                 />
-                <div className="w-full flex-1 bg-emerald-700" />
+                <div className="w-full flex-1 bg-teal-700" />
               </motion.div>
             </div>
           );

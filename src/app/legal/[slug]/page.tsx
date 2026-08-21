@@ -61,7 +61,7 @@ export default async function LegalPage({ params }: Params) {
                         className={cx(
                           "flex min-h-10 items-center border-l-2 pl-3 text-[0.875rem] transition-colors",
                           active
-                            ? "border-emerald-600 font-medium text-ink-900"
+                            ? "border-teal-600 font-medium text-ink-900"
                             : "border-ink-900/12 text-ink-500 hover:border-ink-900/35 hover:text-ink-900",
                         )}
                       >
@@ -90,7 +90,7 @@ export default async function LegalPage({ params }: Params) {
             {/* Document */}
             <article className="lg:col-span-8 lg:col-start-5">
               <Reveal>
-                <div className="rounded-lg border border-brass-500/35 bg-brass-500/[0.07] p-5 sm:p-6">
+                <div className="rounded-lg border border-amber-500/35 bg-amber-500/[0.07] p-5 sm:p-6">
                   <h2 className="text-[0.9375rem] font-medium text-ink-900">
                     Draft for legal review
                   </h2>
@@ -131,7 +131,7 @@ export default async function LegalPage({ params }: Params) {
                   </p>
                   <Link
                     href="/contact"
-                    className="text-emerald-700 underline underline-offset-4"
+                    className="text-teal-700 underline underline-offset-4"
                   >
                     Questions about this document
                   </Link>

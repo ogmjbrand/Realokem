@@ -1,3 +1,4 @@
+import { BrandSeam } from "@/components/brand/BrandRule";
 import { Reveal } from "@/components/ui/Reveal";
 import { trustBar } from "@/content/site";
 
@@ -9,6 +10,7 @@ import { trustBar } from "@/content/site";
 export function TrustBar() {
   return (
     <section aria-label="Platform commitments" className="bg-ink-950 text-paper-50">
+      <BrandSeam />
       <div className="container-page">
         <ul className="grid grid-cols-1 divide-y divide-paper-50/10 border-t border-paper-50/10 sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0">
           {trustBar.map((item, i) => (
@@ -38,7 +40,7 @@ function CheckMark() {
     <svg
       viewBox="0 0 20 20"
       aria-hidden="true"
-      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300"
+      className="mt-0.5 h-4 w-4 shrink-0 text-teal-300"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.5"

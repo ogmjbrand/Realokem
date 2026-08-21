@@ -19,13 +19,13 @@ const sizes: Record<Size, string> = {
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-emerald-600 text-paper-50 hover:bg-emerald-700 " +
+    "bg-teal-600 text-paper-50 hover:bg-teal-700 " +
     "shadow-[0_1px_0_0_rgba(255,255,255,0.12)_inset]",
   secondary:
     "border border-ink-900/20 text-ink-900 hover:border-ink-900/45 hover:bg-ink-900/[0.04]",
   onDark:
     "border border-paper-50/25 text-paper-50 hover:border-paper-50/55 hover:bg-paper-50/[0.07]",
-  ghost: "text-ink-900 hover:text-emerald-700",
+  ghost: "text-ink-900 hover:text-teal-700",
 };
 
 type ButtonProps = {

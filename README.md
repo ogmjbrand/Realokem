@@ -74,6 +74,15 @@ src/
 Defined once in `src/app/globals.css` under `@theme`, and deliberately narrow:
 one ink scale, one paper scale, one emerald, one brass accent.
 
+- **Palette** — taken from the Realokem mark: charcoal-teal ink, a teal
+  primary, and amber (the mark's orange and gold) as the emphasis accent.
+  Teal carries interaction — buttons, links, active states. Amber carries
+  emphasis — the hero accent word, the featured plan badge, key figures.
+  Mixing those roles is what makes a two-accent palette look accidental.
+- **Brand device** — `BrandRule` / `BrandSeam` reduce the mark's four-band
+  banding to a rule. It sits under every section eyebrow and along the seams
+  between fields, so the page keeps referring to the logo without repeating
+  it.
 - **Type** — Inter for UI and data, Instrument Serif for display. Display sizes
   are fluid `clamp()` values that never overflow a 320px viewport.
 - **Geometry** — radii top out at 12px. No pill cards.

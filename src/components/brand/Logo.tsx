@@ -8,7 +8,7 @@ import { cx } from "@/lib/utils";
  * with an ascending stroke passing through it. Security and growth in one
  * geometric figure, legible down to 20px. The wordmark is set in the UI
  * typeface at wide tracking so it reads as institutional rather than
- * decorative; the brass keyline is the only ornament.
+ * decorative; the amber keyline is the only ornament.
  */
 
 export function RealokemMark({
@@ -36,7 +36,7 @@ export function RealokemMark({
       {/* The cut edge, drawn heavier — the aperture. */}
       <path
         d="M19.85 2.75 29.25 12.15"
-        stroke={accent ? "var(--color-brass-400)" : "currentColor"}
+        stroke={accent ? "var(--color-amber-400)" : "currentColor"}
         strokeWidth="1.6"
       />
       {/* Ascending stroke. */}

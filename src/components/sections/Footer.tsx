@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandSeam } from "@/components/brand/BrandRule";
 import { RealokemMark } from "@/components/brand/Logo";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { contact, footerNav, legalNotice, site } from "@/content/site";
@@ -8,6 +9,7 @@ export function Footer() {
 
   return (
     <footer className="bg-ink-950 text-paper-50">
+      <BrandSeam />
       <div className="container-page">
         <div className="grid gap-12 border-t border-paper-50/10 py-14 sm:py-16 lg:grid-cols-12 lg:gap-10 lg:py-20">
           {/* Identity */}

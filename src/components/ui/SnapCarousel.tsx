@@ -110,7 +110,7 @@ export function SnapCarousel({
               className={cx(
                 "block h-1.5 rounded-full transition-all duration-300",
                 i === index
-                  ? "w-6 bg-emerald-600"
+                  ? "w-6 bg-teal-600"
                   : "w-1.5 bg-ink-900/25 group-hover:bg-ink-900/45",
               )}
             />

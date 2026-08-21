@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { BrandRule } from "@/components/brand/BrandRule";
 import { cx } from "@/lib/utils";
 import { Reveal } from "./Reveal";
 
@@ -17,17 +18,11 @@ export function Eyebrow({
     <p
       className={cx(
         "label-caps flex items-center gap-3",
-        tone === "dark" ? "text-emerald-300" : "text-emerald-700",
+        tone === "dark" ? "text-teal-300" : "text-teal-700",
         className,
       )}
     >
-      <span
-        aria-hidden="true"
-        className={cx(
-          "h-px w-6",
-          tone === "dark" ? "bg-emerald-300/50" : "bg-emerald-700/40",
-        )}
-      />
+      <BrandRule tone={tone} className="w-9" />
       {children}
     </p>
   );

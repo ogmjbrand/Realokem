@@ -39,10 +39,10 @@ export const demoPortfolioSeries: { label: string; value: number }[] = [
 ];
 
 export const demoAllocation = [
-  { label: "Equities", pct: 32, tone: "var(--color-emerald-400)" },
-  { label: "Real estate", pct: 22, tone: "var(--color-emerald-600)" },
-  { label: "Commodities", pct: 16, tone: "var(--color-emerald-200)" },
-  { label: "Digital assets", pct: 14, tone: "var(--color-brass-400)" },
+  { label: "Equities", pct: 32, tone: "var(--color-teal-400)" },
+  { label: "Real estate", pct: 22, tone: "var(--color-teal-600)" },
+  { label: "Commodities", pct: 16, tone: "var(--color-teal-200)" },
+  { label: "Digital assets", pct: 14, tone: "var(--color-amber-400)" },
   { label: "Energy", pct: 10, tone: "var(--color-ink-400)" },
   { label: "Foreign exchange", pct: 6, tone: "var(--color-ink-600)" },
 ];

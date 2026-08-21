@@ -13,7 +13,7 @@ export function WhyRealokem() {
     <section id="why" className="section-y relative isolate overflow-hidden bg-ink-950 text-paper-50">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <SectionTexture src="/media/tex-why.jpg" opacity="opacity-[0.06]" />
-        <div className="absolute -left-40 top-1/4 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,var(--color-emerald-800)_0%,transparent_65%)] opacity-40 blur-[70px]" />
+        <div className="absolute -left-40 top-1/4 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,var(--color-teal-800)_0%,transparent_65%)] opacity-40 blur-[70px]" />
       </div>
 
       <div className="container-page">
@@ -46,7 +46,7 @@ export function WhyRealokem() {
                   <span
                     data-numeric
                     aria-hidden="true"
-                    className="font-display text-lg leading-none text-emerald-300/85 transition-colors duration-300 group-hover:text-brass-400 sm:text-xl"
+                    className="font-display text-lg leading-none text-teal-300/85 transition-colors duration-300 group-hover:text-amber-400 sm:text-xl"
                   >
                     {p.index}
                   </span>

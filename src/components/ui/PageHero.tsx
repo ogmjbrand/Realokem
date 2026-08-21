@@ -25,7 +25,7 @@ export function PageHero({
     <section className="relative isolate overflow-hidden bg-ink-950 text-paper-50">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="grid-field absolute inset-0 opacity-55" />
-        <div className="absolute left-1/2 top-[-30%] h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,var(--color-emerald-800)_0%,transparent_66%)] opacity-40 blur-[70px]" />
+        <div className="absolute left-1/2 top-[-30%] h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,var(--color-teal-800)_0%,transparent_66%)] opacity-40 blur-[70px]" />
       </div>
 
       <div className="container-page pb-14 pt-28 sm:pb-16 sm:pt-32 lg:pb-20 lg:pt-40">

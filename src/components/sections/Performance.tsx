@@ -87,14 +87,14 @@ export function Performance() {
                 <li className="flex items-center gap-2">
                   <span
                     aria-hidden="true"
-                    className="h-2 w-2 rounded-xs bg-emerald-700"
+                    className="h-2 w-2 rounded-xs bg-teal-700"
                   />
                   Contributions
                 </li>
                 <li className="flex items-center gap-2">
                   <span
                     aria-hidden="true"
-                    className="h-2 w-2 rounded-xs bg-emerald-300"
+                    className="h-2 w-2 rounded-xs bg-teal-300"
                   />
                   Growth
                 </li>
@@ -177,7 +177,7 @@ export function Performance() {
               <ul className="space-y-5">
                 {demoInsights.map((insight) => (
                   <li key={insight.label} className="border-b border-ink-900/8 pb-5 last:border-0 last:pb-0">
-                    <h4 className="label-caps text-emerald-700">{insight.label}</h4>
+                    <h4 className="label-caps text-teal-700">{insight.label}</h4>
                     <p className="mt-2.5 text-[0.8125rem] leading-relaxed text-ink-500">
                       {insight.body}
                     </p>

@@ -34,7 +34,7 @@ export default function ContactPage() {
 
             <aside className="lg:col-span-4 lg:col-start-9">
               <Reveal>
-                <h2 className="label-caps text-emerald-700">Direct contact</h2>
+                <h2 className="label-caps text-teal-700">Direct contact</h2>
                 <dl className="mt-6 space-y-6">
                   <div>
                     <dt className="text-[0.8125rem] font-medium text-ink-700">

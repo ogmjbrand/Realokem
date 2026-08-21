@@ -8,8 +8,8 @@ import { opportunities, opportunitiesMeta, type Opportunity } from "@/content/si
 import { cx } from "@/lib/utils";
 
 const volatilityTone = {
-  Lower: "text-emerald-700 border-emerald-600/25 bg-emerald-600/[0.07]",
-  Moderate: "text-brass-700 border-brass-500/35 bg-brass-500/[0.08]",
+  Lower: "text-teal-700 border-teal-600/25 bg-teal-600/[0.07]",
+  Moderate: "text-amber-700 border-amber-500/35 bg-amber-500/[0.08]",
   Higher:
     "text-[color:var(--color-signal-down-ink)] border-[color:var(--color-signal-down-ink)]/25 bg-[color:var(--color-signal-down-ink)]/[0.06]",
 } as const;
@@ -119,7 +119,7 @@ function OpportunityCard({
 
       <div className={cx(wide && "lg:max-w-lg")}>
         <div className="flex items-start justify-between gap-4">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-ink-900/12 bg-paper-100 text-emerald-700 transition-colors duration-300 group-hover:border-emerald-600/30 group-hover:text-emerald-600">
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-ink-900/12 bg-paper-100 text-teal-700 transition-colors duration-300 group-hover:border-teal-600/30 group-hover:text-teal-600">
             <MarketIcon name={o.icon} />
           </span>
           <span
@@ -154,7 +154,7 @@ function OpportunityCard({
           <ButtonLink
             href="/get-started"
             variant="ghost"
-            className="-mr-2 px-2 text-[0.8125rem] text-emerald-700"
+            className="-mr-2 px-2 text-[0.8125rem] text-teal-700"
           >
             <span className="sr-only">Explore {o.name}</span>
             <span aria-hidden="true">Explore</span>

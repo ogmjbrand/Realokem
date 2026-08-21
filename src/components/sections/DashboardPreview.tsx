@@ -145,7 +145,7 @@ function DashboardMock() {
                     className={cx(
                       "rounded-xs px-2 py-1 text-[0.6875rem]",
                       i === 1
-                        ? "bg-emerald-400/12 text-emerald-300"
+                        ? "bg-teal-400/12 text-teal-300"
                         : "text-ink-350",
                     )}
                   >
@@ -238,7 +238,7 @@ function DashboardMock() {
                         data-numeric
                         className={cx(
                           "whitespace-nowrap py-3 pr-4 text-[0.8125rem]",
-                          t.amount >= 0 ? "text-emerald-300" : "text-ink-200",
+                          t.amount >= 0 ? "text-teal-300" : "text-ink-200",
                         )}
                       >
                         {t.amount >= 0 ? "+" : "−"}
@@ -322,7 +322,7 @@ function DashboardMock() {
             <div className="mt-5 grid grid-cols-2 gap-2">
               <span
                 aria-hidden="true"
-                className="inline-flex min-h-10 items-center justify-center rounded-xs bg-emerald-600 px-3 text-xs font-medium text-paper-50"
+                className="inline-flex min-h-10 items-center justify-center rounded-xs bg-teal-600 px-3 text-xs font-medium text-paper-50"
               >
                 Deposit
               </span>
@@ -356,7 +356,7 @@ function DashboardMock() {
                     className="mt-2 h-1 w-full overflow-hidden rounded-xs bg-paper-50/10"
                   >
                     <div
-                      className="h-full bg-emerald-400/80"
+                      className="h-full bg-teal-400/80"
                       style={{ width: `${p.pct}%` }}
                     />
                   </div>
@@ -409,7 +409,7 @@ function Stat({
         {delta !== undefined ? (
           <span
             data-numeric
-            className="text-[0.6875rem] text-emerald-300"
+            className="text-[0.6875rem] text-teal-300"
           >
             {formatSignedPct(delta)}
           </span>
@@ -427,15 +427,15 @@ function StatusPill({ status }: { status: string }) {
       className={cx(
         "inline-flex items-center gap-1.5 whitespace-nowrap rounded-xs border px-2 py-1 text-[0.6875rem]",
         processing
-          ? "border-brass-400/30 bg-brass-400/10 text-brass-300"
-          : "border-emerald-400/25 bg-emerald-400/10 text-emerald-300",
+          ? "border-amber-400/30 bg-amber-400/10 text-amber-300"
+          : "border-teal-400/25 bg-teal-400/10 text-teal-300",
       )}
     >
       <span
         aria-hidden="true"
         className={cx(
           "h-1 w-1 rounded-full",
-          processing ? "bg-brass-400" : "bg-emerald-400",
+          processing ? "bg-amber-400" : "bg-teal-400",
         )}
       />
       {status}
@@ -465,7 +465,7 @@ function MovementRow({
           data-numeric
           className={cx(
             "text-[0.8125rem]",
-            amount >= 0 ? "text-emerald-300" : "text-ink-200",
+            amount >= 0 ? "text-teal-300" : "text-ink-200",
           )}
         >
           {amount >= 0 ? "+" : "−"}

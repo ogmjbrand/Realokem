@@ -85,7 +85,7 @@ export function Navbar() {
                 {item.label}
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-3 bottom-1 h-px origin-left scale-x-0 bg-emerald-300/70 transition-transform duration-300 ease-out group-hover:scale-x-100"
+                  className="absolute inset-x-3 bottom-1 h-px origin-left scale-x-0 bg-teal-300/70 transition-transform duration-300 ease-out group-hover:scale-x-100"
                 />
               </Link>
             </li>

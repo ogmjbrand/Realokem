@@ -37,7 +37,7 @@ export function RegisterForm() {
       footer={
         <>
           Already registered?{" "}
-          <Link href="/login" className="text-emerald-700 underline underline-offset-4">
+          <Link href="/login" className="text-teal-700 underline underline-offset-4">
             Sign in
           </Link>
         </>
@@ -140,28 +140,28 @@ export function RegisterForm() {
               <input
                 type="checkbox"
                 name="terms"
-                className="mt-0.5 h-4.5 w-4.5 shrink-0 rounded-xs border border-ink-900/30 accent-[color:var(--color-emerald-600)]"
+                className="mt-0.5 h-4.5 w-4.5 shrink-0 rounded-xs border border-ink-900/30 accent-[color:var(--color-teal-600)]"
                 aria-invalid={Boolean(errors.terms)}
               />
               <span>
                 I have read the{" "}
                 <Link
                   href="/legal/terms"
-                  className="text-emerald-700 underline underline-offset-4"
+                  className="text-teal-700 underline underline-offset-4"
                 >
                   terms &amp; conditions
                 </Link>
                 ,{" "}
                 <Link
                   href="/legal/privacy"
-                  className="text-emerald-700 underline underline-offset-4"
+                  className="text-teal-700 underline underline-offset-4"
                 >
                   privacy policy
                 </Link>{" "}
                 and{" "}
                 <Link
                   href="/legal/risk-disclosure"
-                  className="text-emerald-700 underline underline-offset-4"
+                  className="text-teal-700 underline underline-offset-4"
                 >
                   risk disclosure
                 </Link>

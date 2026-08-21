@@ -33,7 +33,7 @@ export default function LoginPage() {
 
             <aside className="lg:col-span-5 lg:col-start-8">
               <Reveal>
-                <h2 className="label-caps text-emerald-700">
+                <h2 className="label-caps text-teal-700">
                   Keeping your account safe
                 </h2>
                 <ul className="mt-6 space-y-5">

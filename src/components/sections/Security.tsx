@@ -13,7 +13,7 @@ export function Security() {
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <SectionTexture src="/media/tex-security.jpg" opacity="opacity-[0.06]" />
-        <div className="absolute right-0 top-0 h-[30rem] w-[30rem] translate-x-1/3 rounded-full bg-[radial-gradient(circle,var(--color-emerald-800)_0%,transparent_66%)] opacity-35 blur-[70px]" />
+        <div className="absolute right-0 top-0 h-[30rem] w-[30rem] translate-x-1/3 rounded-full bg-[radial-gradient(circle,var(--color-teal-800)_0%,transparent_66%)] opacity-35 blur-[70px]" />
       </div>
 
       <div className="container-page">
@@ -103,7 +103,7 @@ function ShieldGlyph() {
     <svg
       viewBox="0 0 20 20"
       aria-hidden="true"
-      className="h-5 w-5 text-emerald-300"
+      className="h-5 w-5 text-teal-300"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.3"
